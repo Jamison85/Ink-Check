@@ -5,9 +5,15 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#14100f",
-  "theme_color": "#14100f",
+  "background_color": "#100c13",
+  "theme_color": "#100c13",
   "icons": [
+    {
+      "src": "icon-chaos.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
@@ -21,5 +27,5 @@
       "purpose": "any"
     }
   ],
-  "description": "Cody's pocket artwork workshop: live camera overlays, design mockups, private photo portfolio and practical tips."
+  "description": "Sinister Strokes by Cody Kelly. From chaos comes art. Live artwork previews, private portfolio and design tools."
 }
