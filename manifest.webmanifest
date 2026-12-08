@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#181719",
-  "theme_color": "#181719",
+  "background_color": "#100e0e",
+  "theme_color": "#14100f",
   "icons": [
     {
       "src": "icon-192.png",
@@ -20,5 +20,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "description": "Personal creative workshop with live tattoo-design previews, photo overlays, portfolio and practical tips."
 }
