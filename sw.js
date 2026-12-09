@@ -1,7 +1,7 @@
-const CACHE = 'ink-check-unholy-workshop-v7.2-scabby';
+const CACHE = 'ink-check-unholy-workshop-v7.3-chaos-reveal';
 const SHELL = './index.html';
 const ASSETS = [
-  './', SHELL, './chaos.css?v=6.2', './workshop.css?v=7.2', './app.js?v=7.2',
+  './', SHELL, './chaos.css?v=6.2', './workshop.css?v=7.2', './app.js?v=7.2', './reveal.js?v=1', './reveal.css?v=1',
   './intro.js?v=6.2', './intro-art.js?v=6.2', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-chaos.svg', './sinister-master.webp',
   './art/live.webp', './art/overlay.webp', './art/portfolio.webp', './art/vault.webp',

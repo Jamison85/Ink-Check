@@ -15,9 +15,11 @@
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="stylesheet" href="./chaos.css?v=6.2" />
     <link rel="stylesheet" href="./workshop.css?v=7.2" />
+    <link rel="stylesheet" href="./reveal.css?v=1" />
     <link rel="preload" href="./sinister-master.webp" as="image" />
     <title>Sinister Strokes · Cody Kelly</title>
     <script src="./app.js?v=7.2" defer></script>
+    <script src="./reveal.js?v=1" defer></script>
     <script type="module" src="./intro.js?v=6.2"></script>
   </head>
   <body class="on-deck">
@@ -471,6 +473,7 @@
                 />
               </label>
             </div>
+            <button type="button" id="openReveal" class="chaos-reveal-launch"><span class="reveal-mini-sigil" aria-hidden="true">✦</span><span><small>THE CHAOS REVEAL</small><strong>Unleash the Art</strong></span><span class="reveal-launch-arrow" aria-hidden="true">›</span></button>
             <div class="actions stage-export">
               <button id="exportOverlay" class="primary">Download mockup</button>
               <button id="saveOverlay">Save to Portfolio</button>
@@ -646,6 +649,28 @@
         <p class="muted">No hero shit. Medical professionals are there for a reason.</p>
       </section>
     </main>
+<dialog id="chaosReveal" class="chaos-reveal" aria-labelledby="revealTitle">
+  <div class="reveal-shell">
+    <div class="reveal-ambient" aria-hidden="true"></div>
+    <div class="reveal-head"><div class="reveal-brand"><img src="./icon-chaos.svg" alt="" width="42" height="42"><span><b>SINISTER STROKES</b><small>BY CODY KELLY</small></span></div><button type="button" id="closeReveal" class="reveal-close" aria-label="Close reveal">×</button></div>
+    <div class="reveal-title"><div class="reveal-title-geometry"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".75"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="81" stroke-dasharray="1 4"/><circle cx="100" cy="100" r="37"/><circle cx="137.000" cy="100.000" r="37"/><circle cx="118.500" cy="132.043" r="37"/><circle cx="81.500" cy="132.043" r="37"/><circle cx="63.000" cy="100.000" r="37"/><circle cx="81.500" cy="67.957" r="37"/><circle cx="118.500" cy="67.957" r="37"/></g><g fill="currentColor"><circle cx="100" cy="12" r="2"/><circle cx="100" cy="188" r="2"/><circle cx="12" cy="100" r="2"/><circle cx="188" cy="100" r="2"/></g></svg></div><p>THE ARTIST'S SIGNATURE</p><h2 id="revealTitle">The <em>Chaos</em> Reveal</h2><div class="reveal-rule" aria-hidden="true">✦</div></div>
+    <div class="reveal-frame" id="revealFrame">
+      <div id="revealSurface" class="reveal-surface">
+        <canvas id="revealCanvas" aria-label="Before and after digital tattoo mockup"></canvas>
+        <div class="reveal-ink reveal-ink-teal" aria-hidden="true"></div><div class="reveal-ink reveal-ink-red" aria-hidden="true"></div>
+        <span class="reveal-label reveal-before">ORIGINAL</span><span class="reveal-label reveal-after">DESIGN MOCKUP</span>
+        <div id="revealDivider" class="reveal-divider" aria-hidden="true"><span>‹ ›</span></div>
+        <div class="reveal-gold-sweep" aria-hidden="true"></div>
+        <div class="reveal-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="reveal-adjust"><label for="revealRange">Drag to reveal the design</label><button id="replayReveal" type="button">↺ Replay</button><input type="range" min="0" max="100" value="50" id="revealRange" aria-label="Percentage of original photo visible"></div>
+    <div class="reveal-scabby"><span class="reveal-scabby-face" aria-hidden="true"></span><div><small>SCABBY THE OUTLAW</small><p id="revealReaction" aria-live="polite"></p></div></div>
+    <button type="button" id="exportReveal" class="reveal-export"><span aria-hidden="true">✦</span> Download signature card <span aria-hidden="true">↓</span></button>
+    <p class="reveal-note">Digital design preview · not a healed result. Share only with permission.</p>
+    <p id="revealStatus" class="reveal-status" role="status"></p>
+  </div>
+</dialog>
     <div
       id="launchSplash"
       class="launch-splash"
