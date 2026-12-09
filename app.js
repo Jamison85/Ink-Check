@@ -428,85 +428,119 @@ async function shareCare() {
     }
   copyCare();
 }
+
 const benchNotes = {
   home: [
-    'Details are great. Legibility is greater.',
-    'If it looks like a blob from across the room, congratulations on your extremely detailed blob.',
-    'Flip the sketch. Your brain has been lying to you about symmetry.',
-    'Negative space is doing a job. Let it work.',
+    ['skeptical', 'Back to make more beautiful mistakes?'],
+    ['amused', 'Make good shit. Leave the mediocre shit to somebody else.'],
+    ['skeptical', 'If it looks like a blob across the room, congratulations on your extremely detailed blob.'],
+    ['approving', 'Negative space is doing a job. Let it work.'],
+    ['amused', 'The expensive lessons are overrated.'],
+    ['skeptical', 'Flip that sketch. Your brain has been lying to you about symmetry.'],
+    ['approving', 'Details are great. Legibility is greater.'],
   ],
-  portfolio: ['Hang the work you want to make more of.', 'A little space around a piece makes it louder.'],
-  vault: ['Know your shit before you use your shit.', 'A mystery bottle belongs in a mystery novel.'],
-  practice: ['The undo button is a luxury skin doesn’t have.', 'Make ten ugly roses. Keep the eleventh.'],
-  overlay: ['A good stencil is cheaper than a bad apology.', 'Squint at the mockup. Your eyes know when it reads.'],
-  live: ['Check that silhouette from across the room.', 'A good design survives a second angle.'],
-  quiz: ['I already made the expensive mistakes. Read the notes.', 'Check the spelling. Then check it like somebody else wrote it.'],
+  portfolio: [['skeptical','An empty wall? Even chaos has to start somewhere.'], ['approving','Hang the work you want to make more of.']],
+  vault: [['skeptical','Let’s inspect your questionable financial decisions.'], ['amused','Know your shit before you use your shit.']],
+  practice: [['amused','Fuck it up here, not on somebody’s arm.'], ['skeptical','The undo button is a luxury skin doesn’t have.']],
+  overlay: [['skeptical','A good mockup is cheaper than a bad apology.'], ['approving','Squint at the mockup. Your eyes know when it reads.']],
+  live: [['skeptical','Check that silhouette from across the room.'], ['approving','A good design survives a second angle.']],
+  quiz: [['amused','I already made the expensive mistakes. Read the damn notes.'], ['skeptical','Check the spelling. Then check it like somebody else wrote it.']],
 };
+const scabbyRemarks = [
+  ['amused','Well, shit. You found the resident asshole.'],
+  ['skeptical','I’m not judging you. Actually, yes I am.'],
+  ['approving','Make it bold enough to survive a bad lighting decision.'],
+  ['amused','I’d clap, but the bones make a hell of a racket.'],
+  ['startled','Did you just poke a dead man? Bold strategy.'],
+  ['skeptical','Do I look like a damn doorbell?'],
+  ['approving','A good design doesn’t need to explain itself.'],
+  ['amused','Outlaw, not an unpaid motivational speaker.'],
+];
 const visits = new Map();
 let lastRoom;
 let lastBenchNote;
 let whispers = 0;
-
-function roomNote(room, line) {
+let lastTap = 0;
+function setScabby(aside, mood, line, react = false) {
+  const button = aside.querySelector('.scabby-avatar');
+  if (!button) return;
+  button.dataset.mood = mood;
+  aside.querySelector('p').textContent = line;
+  if (react && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    button.getAnimations().forEach(animation => animation.cancel());
+    button.animate([
+      {transform:'rotate(0deg) scale(1)'},
+      {transform: mood === 'startled' ? 'rotate(-7deg) scale(1.07)' : 'rotate(5deg) scale(1.05)', offset:.35},
+      {transform:'rotate(0deg) scale(1)'}
+    ], {duration:360,easing:'ease-out'});
+  }
+}
+function pokeScabby(aside) {
+  const now = Date.now();
+  if (now - lastTap < 450) return;
+  lastTap = now;
+  whispers++;
+  const [mood,line] = scabbyRemarks[(whispers-1)%scabbyRemarks.length];
+  setScabby(aside,mood,line,true);
+}
+function roomNote(room, line, mood = 'skeptical', react = false) {
+  if (!benchNotes[room] || room === 'home') return;
   const section = $(room === 'overlay' || room === 'live' ? 'studio' : room);
   let aside = section.querySelector('.room-aside');
   if (!aside) {
     aside = document.createElement('aside');
     aside.className = 'scabby room-aside';
-    const moth = document.createElement('img');
-    moth.src = './art/scabby.svg';
-    moth.alt = '';
-    moth.width = 43;
-    moth.height = 36;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'scabby-avatar';
+    button.setAttribute('aria-label','Tap Scabby for a remark');
+    const face = document.createElement('span');
+    face.className = 'scabby-face';
+    face.setAttribute('aria-hidden','true');
+    button.append(face);
     const body = document.createElement('div');
     const name = document.createElement('strong');
     name.textContent = 'Scabby';
-    body.append(name, document.createElement('p'));
-    aside.append(moth, body);
+    const note = document.createElement('p');
+    note.setAttribute('aria-live','polite');
+    body.append(name, note);
+    aside.append(button, body);
+    button.addEventListener('click',()=>pokeScabby(aside));
     section.append(aside);
   }
-  aside.querySelector('p').textContent = line;
+  setScabby(aside,mood,line,react);
 }
-
 function visitRoom(room) {
   if (lastRoom === room) return;
   const visitsSoFar = visits.get(room) || 0;
   const notes = benchNotes[room];
   if (notes) {
-    const line = notes[visitsSoFar % notes.length];
+    const [mood,line] = notes[visitsSoFar % notes.length];
     if (room === 'home') {
-      $('quote').textContent = lastBenchNote || line;
+      setScabby($('askScabby').closest('.scabby'),lastBenchNote?'approving':mood,lastBenchNote||line);
       lastBenchNote = null;
     } else {
-      roomNote(room, line);
+      roomNote(room,line,mood);
     }
   }
-  visits.set(room, visitsSoFar + 1);
+  visits.set(room,visitsSoFar+1);
   lastRoom = room;
 }
-
 function showReceipt(id, message, room, line) {
   const receipt = $(id);
   receipt.textContent = message;
   receipt.classList.add('receipt');
   receipt.getAnimations().forEach(animation => animation.cancel());
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    receipt.animate([{ backgroundColor: 'rgb(216 164 92 / .30)' }, { backgroundColor: 'transparent' }], 550);
-  roomNote(room, line);
+    receipt.animate([{backgroundColor:'rgb(216 164 92 / .30)'},{backgroundColor:'transparent'}],550);
+  roomNote(room,line,'approving',true);
   lastBenchNote = line;
 }
-
-function logReceipt(id, message, room, line) {
-  if (storageOK) showReceipt(id, message, room, line);
-  else $(id).textContent = 'Held for this session only. Export the log before closing.';
+function logReceipt(id,message,room,line) {
+  if(storageOK) showReceipt(id,message,room,line);
+  else $(id).textContent='Held for this session only. Export the log before closing.';
 }
-
-$('askScabby').addEventListener('click', () => {
-  whispers++;
-  $('quote').textContent = whispers % 7 === 0
-    ? 'You found the moth in the brasswork. I was on my damn break.'
-    : benchNotes.home[whispers % benchNotes.home.length];
-});
+$('askScabby').addEventListener('click',()=>pokeScabby($('askScabby').closest('.scabby')));
 let galleryRequest = 0;
 const photoReady = new Promise((resolve, reject) => {
   try {
@@ -680,7 +714,7 @@ $('photoForm').onsubmit = async (e) => {
       $('photoNotes').value.trim(),
     );
     e.target.reset();
-    showReceipt('photoStatus', 'Saved locally. Fresh work on the wall.', 'portfolio', 'Give that one a little breathing room on the wall.');
+    showReceipt('photoStatus', 'Saved locally. Fresh work on the wall.', 'portfolio', 'Well, shit. That’s actually pretty good.');
   } catch (e) {
     $('photoStatus').textContent = 'Not saved: ' + e.message;
   } finally {
@@ -1053,7 +1087,7 @@ $('saveOverlay').onclick = async () => {
       'Design mockup',
       'Digital composition study',
     );
-    showReceipt('studioStatus', 'Mockup saved to your local portfolio. That’s a keeper.', $('studio').dataset.mode, 'Look at that. Something worth keeping.');
+    showReceipt('studioStatus', 'Mockup saved to your local portfolio. That’s a keeper.', $('studio').dataset.mode, 'That’s a keeper. Don’t let it go to your head.');
   } catch (e) {
     status('Not saved: ' + e.message);
   }

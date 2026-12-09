@@ -1,7 +1,7 @@
-const CACHE = 'ink-check-unholy-workshop-v7.1';
+const CACHE = 'ink-check-unholy-workshop-v7.2-scabby';
 const SHELL = './index.html';
 const ASSETS = [
-  './', SHELL, './chaos.css?v=6.2', './workshop.css', './app.js?v=7.1',
+  './', SHELL, './chaos.css?v=6.2', './workshop.css?v=7.2', './app.js?v=7.2',
   './intro.js?v=6.2', './intro-art.js?v=6.2', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-chaos.svg', './sinister-master.webp',
   './art/live.webp', './art/overlay.webp', './art/portfolio.webp', './art/vault.webp',
@@ -15,7 +15,7 @@ const ASSETS = [
   './art/rooms/tips.webp',
   './art/rooms/help.webp',
   './art/workshop.webp', './art/teal-ink.webp', './art/crimson-ink.webp', './art/grain.webp',
-  './art/filigree.svg', './art/scabby.svg', './art/cormorant-garamond.woff2',
+  './art/filigree.svg', './art/scabby.svg', './art/scabby-outlaw.webp', './art/cormorant-garamond.woff2',
 ];
 
 self.addEventListener('install', event => {

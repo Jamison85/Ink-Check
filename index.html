@@ -14,10 +14,10 @@
     <link rel="icon" href="./icon-chaos.svg" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="stylesheet" href="./chaos.css?v=6.2" />
-    <link rel="stylesheet" href="./workshop.css" />
+    <link rel="stylesheet" href="./workshop.css?v=7.2" />
     <link rel="preload" href="./sinister-master.webp" as="image" />
     <title>Sinister Strokes · Cody Kelly</title>
-    <script src="./app.js?v=7.1" defer></script>
+    <script src="./app.js?v=7.2" defer></script>
     <script type="module" src="./intro.js?v=6.2"></script>
   </head>
   <body class="on-deck">
@@ -141,9 +141,9 @@
           </button>
         </div>
         <aside class="scabby">
-          <button type="button" id="askScabby" aria-label="Another word from Scabby"><img src="./art/scabby.svg" alt="" width="45" height="35" /></button>
+          <button type="button" id="askScabby" class="scabby-avatar" data-mood="skeptical" aria-label="Tap Scabby for a remark"><span class="scabby-face" aria-hidden="true"></span></button>
           <div>
-            <strong>Scabby</strong>
+            <strong>Scabby <span class="scabby-rank">· The outlaw</span></strong>
             <p id="quote" aria-live="polite"></p>
           </div>
         </aside>
