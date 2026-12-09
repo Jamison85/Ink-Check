@@ -1,246 +1,671 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100c13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-chaos.svg"><link rel="apple-touch-icon" href="./icon-192.png"><title>SINISTER STROKES • Cody Edition</title><style>
-:root{color-scheme:dark;--bg:#151416;--panel:#222024;--line:#39343a;--red:#bd3e49;--cream:#f7e9d3;--muted:#c3b7ae;--gold:#d8b57d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#352127 0,transparent 500px),var(--bg);color:var(--cream);font:16px/1.5 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:18px 18px 105px}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 20px}.brand{font-weight:900;letter-spacing:3px;font-size:17px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1,h2,h3{line-height:1.12;margin:10px 0}h1{font-size:clamp(44px,10vw,84px);letter-spacing:-3px;font-weight:950}h2{font-size:32px;letter-spacing:-1px}h3{font-size:19px}p{margin:8px 0 14px}small,.muted{color:var(--muted);font-size:13px}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:12px 15px;color:var(--cream);background:#312b30;font-weight:700}button:hover{border-color:var(--gold)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.primary{background:#a82c39;border-color:#d05b62;color:#fff}.hero{border:1px solid #634047;border-radius:22px;padding:26px;position:relative;overflow:hidden;background:linear-gradient(120deg,#38272d,#211c21 70%);min-height:230px}.hero>div{position:relative;z-index:1}.hero svg{position:absolute;right:-12px;bottom:-12px;width:180px;opacity:.45;color:var(--gold)}.hero p{max-width:380px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.tile{text-align:left;min-height:112px;padding:16px;background:var(--panel);display:block}.tile b{display:block;font-size:18px;margin:4px 0}.tile span{color:var(--gold);font-size:23px}.tile small{display:block;font-weight:400}.panel,details{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:17px;margin:12px 0}.alert{border-color:#a84049;background:#352126}.alert h3{color:#ffc0ba}.nav{position:fixed;bottom:0;left:0;right:0;background:#1b191d;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:4;padding:7px 4px max(7px,env(safe-area-inset-bottom));gap:3px}.nav button{background:transparent;border:0;padding:7px 3px;flex:1;max-width:130px;font-size:11px;color:var(--muted)}.nav button span{display:block;font-size:20px}.nav button.active{color:var(--gold);background:#30262a}.page[hidden]{display:none}.page{animation:enter .18s ease-out}@keyframes enter{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid #544951;background:#19181b;color:var(--cream);padding:11px;border-radius:8px;min-height:44px}textarea{resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.entry{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-top:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}.entry button{font-size:12px;padding:7px}.tag{display:inline-block;font-size:11px;color:var(--gold);border:1px solid #786143;padding:3px 7px;border-radius:5px;margin:5px 0}.danger{color:#ffb7b6;border-color:#a84049}summary{cursor:pointer;font-weight:800;font-size:18px}details p{margin-top:14px}a{color:#f0c78a}ul{padding-left:22px}li{margin:7px 0}.meter{height:8px;background:#3b343a;border-radius:5px;overflow:hidden}.meter div{height:100%;background:var(--red)}.answer{width:100%;text-align:left;margin:5px 0}.right{border-color:#93bc92;background:#26392b}.wrong{border-color:#da7779;background:#49272c}.notice{font-size:12px;color:var(--muted);margin-top:18px}.stat{font-size:30px;font-weight:900;color:var(--gold)}@media(max-width:360px){main{padding:12px 12px 90px}.hero{padding:18px}.hero svg{width:120px}.tiles{gap:8px}.tile{padding:12px}.formgrid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.photoCard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;overflow-wrap:anywhere}.photoCard img{width:100%;aspect-ratio:1;object-fit:contain;background:#101012;display:block}.photoCard>div{padding:12px}.photoCard button{padding:8px;font-size:12px}.checkline{display:flex;gap:8px;align-items:center}.checkline input{width:20px;min-height:20px;flex:none}.canvasWrap{position:relative;background:#100f11;border:1px solid var(--line);border-radius:10px;margin:14px 0;overflow:hidden}canvas{width:100%;height:auto;max-height:70vh;object-fit:contain;display:block;touch-action:none}.camBadge{position:absolute;top:8px;left:8px;pointer-events:none;background:#171417d9;color:#f7e9d3;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:1px}.swatches{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.swatches div{min-height:55px;border-radius:7px;border:1px solid var(--line)}input[type=range]{padding:0;accent-color:var(--gold)}input[type=color]{padding:4px}.nav button{min-width:0;font-size:10px}.nav button span{font-size:19px}.tipAction{border-left:2px solid var(--gold);padding-left:10px;color:var(--gold);font-size:14px}button:disabled{opacity:.45;cursor:default}.modebar button{flex:1}#studioStatus{overflow-wrap:anywhere} @media(max-width:370px){.nav button{font-size:9px}.gallery{gap:7px}.photoCard>div{padding:8px}}/* Final edition: engraved brass, black leather, oxblood and tattoo flash */
-:root{--bg:#100e0e;--panel:#1a1514;--line:#72522f;--red:#ae3438;--cream:#f4e3c2;--muted:#cdbca8;--gold:#e4b976}
-body{background:radial-gradient(ellipse at 90% 12%,#401b1c 0,transparent 44%),radial-gradient(ellipse at 0 85%,#261414 0,transparent 45%),repeating-linear-gradient(125deg,#ffffff02 0 1px,transparent 1px 5px),#100e0e;min-height:100dvh}main{max-width:790px;padding: max(15px,env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom));}header{position:relative;padding:12px 0 15px;margin:0 0 13px;border-bottom:1px solid #73512c;align-items:center}header:after{content:"◆";position:absolute;bottom:-9px;left:calc(50% - 8px);color:var(--gold);background:#171111;font-size:12px;padding:0 4px}.brandlock{flex:1;text-align:center}.brand{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(27px,7vw,47px);letter-spacing:.08em;line-height:1.06;color:#f9dfad;text-shadow:0 2px #7a4b2a,0 4px #180e0a,0 0 22px #d28b3a38}.brandlock small{font-size:9px;letter-spacing:.18em;color:#bb9a75}.eyebrow{color:#e2b36b;font-size:10px;letter-spacing:.19em}h1,h2,h3,summary{font-family:Georgia,'Times New Roman',serif}h2{font-size:clamp(31px,7.3vw,49px);color:#f5d9a4;text-shadow:0 2px #53321d;letter-spacing:-.035em;margin:8px 0 15px}h3{font-size:21px}button{min-height:44px;border:1px solid #967040;background:linear-gradient(150deg,#392b23,#1b1614 48%,#251b17);box-shadow:inset 0 0 0 2px #100d0c,inset 0 1px #e5bd7750,0 3px 8px #0007;color:var(--cream);border-radius:8px;transition:background .16s,transform .16s,border-color .16s;font-weight:750}button:not(:disabled):active{transform:translateY(1px);box-shadow:inset 0 2px 7px #0008}button:not(:disabled):hover{border-color:#f1c484}button.primary{background:linear-gradient(160deg,#f8dca0 0,#be8545 45%,#e3b26b 70%,#aa7035 100%);color:#25170e;border-color:#f8d38f;box-shadow:inset 0 0 0 2px #805329,inset 0 0 0 3px #ffe7ab88,0 3px 14px #d28c3430;text-shadow:0 1px #fff2cc50}button.emergency{border-color:#a43a3c;background:#35191b;color:#ffcebd;min-width:60px;padding:5px 8px;font-size:11px;box-shadow:inset 0 0 0 2px #211010}.emergency .ui-icon{display:block;margin:auto;width:22px;height:22px}.ui-icon{width:24px;height:24px;vertical-align:middle;flex:none;fill:none;color:inherit}.hero{border:1px solid #a37b43;border-radius:12px;box-shadow:inset 0 0 0 3px #1b1512,inset 0 0 0 4px #654725,0 9px 30px #0009;min-height:0;padding:23px 17px 16px;background:radial-gradient(ellipse at 80% 35%,#59232388,transparent 62%),linear-gradient(155deg,#211411,#100e0d 58%,#2f1416);isolation:isolate}.hero:before{content:"";position:absolute;inset:6px;border:1px solid #c6974a33;border-radius:8px;pointer-events:none}.hero svg.flash{position:absolute;right:-14px;top:2px;bottom:auto;width:55%;max-width:300px;height:auto;opacity:.96;z-index:0;filter:drop-shadow(0 8px 9px #000b)}.hero .hero-copy{position:relative;z-index:1;max-width:74%;min-height:150px}.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,9vw,70px);line-height:.97;letter-spacing:-.07em;font-weight:900;color:#f8dfb1;text-shadow:0 2px #85562e,0 4px #190e0c,1px 5px 12px #000;max-width:100%;margin:12px 0}.hero p{font-family:Georgia,serif;font-style:italic;color:#f0d7b4;font-size:15px;max-width:78%;text-shadow:0 2px 6px #000}.hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:2;margin:13px 0 0}.hero-actions button{font-size:clamp(11px,3.3vw,15px);padding:10px 5px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em}.hero .hero-actions .ui-icon{position:static;right:auto;bottom:auto;width:21px;height:21px;opacity:1;color:inherit}.ornament{display:flex;align-items:center;gap:10px;color:#d9ac68;margin:17px 0 10px}.ornament:before,.ornament:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#9c713b,transparent)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 17px}.tile{position:relative;text-align:left;padding:13px 12px 13px 62px;min-height:91px;border-color:#856139;border-radius:9px;background:radial-gradient(ellipse at 12% 48%,#6d272a50,transparent 57%),linear-gradient(155deg,#30231d,#161211 62%);box-shadow:inset 0 0 0 2px #151110,0 4px 12px #0006;overflow:hidden}.tile:after{content:"";position:absolute;left:9px;right:9px;bottom:5px;height:1px;background:linear-gradient(90deg,transparent,#88623a55,transparent)}.tile .tile-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#ddb06b}.tile .tile-icon .ui-icon{width:43px;height:43px;filter:drop-shadow(0 3px 4px #000)}.tile b{font-family:Georgia,serif;font-size:clamp(14px,3.6vw,19px);line-height:1.12;color:#f3deb9;margin:0 0 5px}.tile small{font-size:10.5px;line-height:1.3;color:#c8b6a1}.tile:last-child{grid-column:1/-1;min-height:68px;background:linear-gradient(110deg,#4c1e22,#201313);border-color:#a34d46}.scabby{position:relative;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 8px;background:radial-gradient(ellipse at 85% 60%,#f2d8aa,#c4a174);color:#332014;border:1px solid #dbb779;border-radius:7px;box-shadow:inset 0 0 0 3px #78502b44,0 5px 17px #0008}.scabby>svg{width:86px;flex:none;filter:drop-shadow(1px 3px 2px #6b462f88)}.scabby .eyebrow{color:#6e1d22;font-weight:900}.scabby h3{font-size:clamp(15px,4.1vw,23px);font-style:italic;margin:6px 0}.scabby small{color:#573924}.panel,details,.photoCard{background:linear-gradient(150deg,#2a201b,#1a1514 75%);border:1px solid #795531;border-radius:10px;box-shadow:inset 0 0 0 2px #100e0d,0 4px 15px #0004}.panel{padding:17px}.alert{background:linear-gradient(130deg,#492024,#251415);border-color:#b55151}.alert h3{color:#ffd1c8}label{color:#e0c39e}input,textarea,select{background:#120f0e;border-color:#82603c;color:var(--cream)}input[type=file]{font-size:13px}input::file-selector-button{font:inherit;color:#f7deb6;background:#402b20;border:1px solid #ac7e48;border-radius:5px;padding:7px;margin-right:8px}input[type=range]{accent-color:#dda95e;min-height:36px}input[type=checkbox]{accent-color:#dda95e}.formgrid>div{min-width:0}.canvasWrap{border:1px solid #d0a163;border-radius:9px;box-shadow:0 0 0 3px #362619,0 8px 20px #0009;background:#0b0909}.camBadge{border:1px solid #8f6639;color:#ffdaa1;letter-spacing:.09em}.modebar button{padding:9px 7px;font-size:12px}#studio .actions:not(.modebar) button{font-size:12px;padding:9px 10px}#studio .formgrid label span{color:#f1c87f;font-weight:bold;float:right}.nav{background:linear-gradient(#211815,#110e0d);border-top:1px solid #b1854b;box-shadow:0 -6px 26px #000a;gap:2px;padding:6px 5px max(7px,env(safe-area-inset-bottom))}.nav button{position:relative;border:1px solid transparent;border-radius:6px;background:transparent;box-shadow:none;padding:6px 2px;min-height:51px;font-size:10px;color:#cdbb9e}.nav button .ui-icon{display:block;width:25px;height:25px;margin:0 auto 3px}.nav button .nav-label{display:block;font-size:10px;line-height:1.1}.nav button.active{background:radial-gradient(ellipse at 50% 100%,#9e5c252e,transparent 85%);color:#ffda95;border-color:#79522b}.nav button.active:after{content:"";position:absolute;bottom:0;left:22%;right:22%;height:2px;background:#f4c780;box-shadow:0 0 8px #f6bc6f}.install-panel .primary{display:flex;gap:7px;align-items:center;justify-content:center;width:100%}.install-panel details{box-shadow:none;border-color:#684b32;padding:10px}.install-panel summary{font:700 13px system-ui}.install-panel details p{font-size:13px}.install-panel .muted{margin-bottom:10px}body.installed #installPanel{display:none}@media(min-width:650px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile:last-child{grid-column:auto}.hero .hero-copy{min-height:210px}.hero svg.flash{right:24px;top:8px}.hero{padding:30px}.hero-actions button{min-height:54px}.scabby>svg{width:110px}}@media(max-width:370px){main{padding-left:10px;padding-right:10px}.tile{padding-left:48px;padding-right:7px}.tile .tile-icon{left:7px}.tile .tile-icon .ui-icon{width:34px;height:34px}.tile small{font-size:10px}.hero{padding:17px 12px 13px}.hero h1{font-size:34px}.hero .hero-copy{min-height:130px}.hero-actions button{font-size:10px}.scabby>svg{width:65px}}@media(prefers-reduced-motion:reduce){button{transition:none}}/* Crimson Depth Edition — decorative layers, existing tools unchanged. */
-:root{--gold:#edbf73;--cream:#fae9ca;--red:#d13a34}
-body{background:radial-gradient(ellipse at 100% 12%,#6b131b77,transparent 48%),radial-gradient(ellipse at -10% 62%,#391d3d44,transparent 47%),radial-gradient(ellipse at 100% 94%,#72231c55,transparent 48%),repeating-linear-gradient(128deg,#ffffff03 0 1px,transparent 1px 4px),#100d0d}
-header{border-color:#b87a3c;filter:drop-shadow(0 3px 7px #0007)}.brand{color:#ffe3a9;text-shadow:0 1px #fff0b5,0 3px #89502c,0 5px #661e1b,0 7px #160d0a,0 9px 12px #000}
-.hero{background:radial-gradient(ellipse at 80% 40%,#6c141c88,transparent 64%),repeating-linear-gradient(145deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(145deg,#2e2019,#100d0c 64%,#2b1012);border-color:#e0a75b;box-shadow:inset 0 0 0 2px #38200e,inset 0 0 0 4px #b7803f,inset 0 0 0 6px #120d0b,0 10px 24px #000c,0 0 21px #aa301d2b}
-.hero:before{inset:8px;border-color:#dd9b503f}.hero svg.inkSplash{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:.7;z-index:-1;pointer-events:none;filter:drop-shadow(0 3px 1px #0007)}.hero svg.flash{filter:drop-shadow(2px 8px 5px #000d) drop-shadow(0 0 13px #c71e2450);opacity:1}.hero h1{color:#ffe5b4;text-shadow:0 1px #fff3ce,0 3px #91592e,0 5px #65251f,0 7px #180e0b,2px 8px 13px #000}.hero .hero-copy{z-index:1}.hero p{color:#ffe2c1}
-button.primary{background:linear-gradient(170deg,#fff0b7 0%,#d9a154 19%,#a96c30 46%,#e0ab57 72%,#f3c674 89%,#b67536 100%);border-color:#ffdb8b;box-shadow:inset 0 0 0 2px #6e401b,inset 0 0 0 3px #ffdc8c,0 5px 12px #0009,0 0 17px #eb992b38}
-.tile{--tint:#a2292b;--shine:#f8bb71;background:radial-gradient(ellipse at 10% 46%,color-mix(in srgb,var(--tint) 60%,transparent),transparent 67%),repeating-linear-gradient(145deg,#ffffff03 0 1px,transparent 1px 4px),linear-gradient(145deg,#34251e,#171210 70%);border-color:#b18448;box-shadow:inset 0 0 0 2px #2e1b12,inset 0 0 0 3px #c99c5b66,0 5px 13px #0009}
-.tile:nth-child(2){--tint:#7d456c;--shine:#eac0f0}.tile:nth-child(3){--tint:#1e776e;--shine:#a2e3cc}.tile:nth-child(4){--tint:#aa681b;--shine:#ffce77}.tile:nth-child(5){--tint:#755134;--shine:#f5c58e}.tile:nth-child(6){--tint:#355a88;--shine:#b3d9ff}.tile:nth-child(7){--tint:#3d7457;--shine:#c0f3c4}.tile:nth-child(8){--tint:#625183;--shine:#d6bbff}.tile .tile-icon{color:var(--shine)}.tile .tile-icon .ui-icon{filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 6px color-mix(in srgb,var(--tint) 80%,transparent))}
-.tile:last-child{background:radial-gradient(ellipse at 0 50%,#a22328,transparent 60%),linear-gradient(120deg,#42191b,#201313);border-color:#c66d58}.tile:last-child .tile-icon{color:#ffad95}.scabby{background:radial-gradient(ellipse at 85% 60%,#ffe7b6,#c1985f 96%);border-color:#edbe74;box-shadow:inset 0 0 0 3px #80502355,0 7px 18px #0009}.scabby .eyebrow{display:inline-block;background:#862325;color:#ffdfaa;padding:4px 8px;border-radius:3px;box-shadow:0 2px 3px #49261d77}.nav{border-color:#d69f5e;box-shadow:0 -5px 20px #000b,inset 0 1px #e9b76b66}.nav button.active:after{box-shadow:0 0 9px 2px #ffb04b99}.canvasWrap{box-shadow:0 0 0 3px #362619,0 0 0 4px #b1814d88,0 8px 22px #000b}
-@media(prefers-reduced-motion:no-preference){.hero .hero-actions button:active,.tile:active{transform:translateY(2px) scale(.99)}}
-.brandlock{min-width:0}.brand{font-size:clamp(20px,5.4vw,41px);letter-spacing:.015em;overflow-wrap:normal}.brandlock small{letter-spacing:.12em}
-/* Chaos master visual system */
-:root{--cream:#fae8c9;--gold:#f3c47b;--muted:#d0bfb4;--line:#78513d;--bg:#100c11;--panel:#1c151a;--red:#dd3452}
-body{background:radial-gradient(ellipse at 0 13%,#063f4c55,transparent 45%),radial-gradient(ellipse at 100% 30%,#6b19464d,transparent 49%),radial-gradient(ellipse at 30% 85%,#461d6b38,transparent 48%),repeating-linear-gradient(132deg,#ffffff03 0 1px,transparent 1px 5px),#0e0b10}
-header .brand{color:#ffe8b2;text-shadow:0 1px #fff1c9,0 3px #9c602f,0 5px #682024,0 7px #160b10,0 9px 14px #000}.brandlock .eyebrow{color:#e9bc86}.brandlock small{letter-spacing:.14em;color:#eabf7c}
-.hero{padding:10px;border-radius:16px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 5% 20%,#0657606e,transparent 53%),radial-gradient(ellipse at 95% 20%,#7d1c5470,transparent 60%),radial-gradient(ellipse at 60% 75%,#6913275c,transparent 58%),#110d12;border-color:#e9b968;box-shadow:inset 0 0 0 2px #29190f,inset 0 0 0 3px #8e5d35,0 10px 26px #000c,0 0 20px #8a334c50}
-.hero .master-stage{position:relative;z-index:1;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at center,#351e2840,#100b10);border:1px solid #9e6d4655;display:grid;place-items:center}.master-stage [hidden]{display:none!important}.hero .master-stage .master-art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.hero .master-fallback{width:100%;padding:12px 8px 17px;position:relative;text-align:center;background:radial-gradient(ellipse at 15% 36%,#0a758a60,transparent 43%),radial-gradient(ellipse at 90% 39%,#9a156d65,transparent 43%),radial-gradient(ellipse at 55% 85%,#a11d2055,transparent 62%)}.hero svg.chaos-emblem{position:static;display:block;margin:auto;width:74%;max-width:340px;height:auto;opacity:1;filter:drop-shadow(0 0 9px #d7974938)}.master-type{display:grid;gap:6px;justify-items:center;position:relative;z-index:1}.master-type span{font:900 clamp(26px,7.2vw,48px)/1 Georgia,serif;letter-spacing:-.04em;color:#ffe5ae;text-shadow:0 2px #9e5a30,0 4px #63151e,0 6px 8px #000}.master-type small{font:700 11px system-ui;letter-spacing:.2em;color:#fce0b0;background:linear-gradient(90deg,#4b131c,#8e2534,#4b131c);padding:7px 20px;border:1px solid #c89651;border-radius:3px}.master-type strong{font:italic 700 15px Georgia,serif;color:#f6cd88;margin-top:3px}
-.hero .hero-copy{min-height:0;max-width:none;width:100%;text-align:center;padding:14px 4px 3px}.hero h1{font-size:clamp(26px,6.5vw,44px);letter-spacing:-.02em;margin:5px 0;text-shadow:0 2px #85512d,0 4px #2b131d,0 5px 9px #000}.hero .hero-copy p{max-width:none;margin:5px auto;font-size:14px}.hero .hero-actions{margin:8px 2px 3px}.hero-actions button{min-height:49px}
-.tiles{gap:10px}.tile{border-color:#af8650;background:radial-gradient(ellipse at 0% 50%,color-mix(in srgb,var(--tint) 69%,transparent),transparent 72%),linear-gradient(160deg,#302125,#171218 68%);box-shadow:inset 0 0 0 2px #211419,inset 0 0 0 3px #c49a5e70,0 6px 14px #000b}.tile:nth-child(1){--tint:#137583;--shine:#9ff4ef}.tile:nth-child(2){--tint:#7f338c;--shine:#e6b2fa}.tile:nth-child(3){--tint:#a43b5d;--shine:#ffd0e1}.tile:nth-child(4){--tint:#aa5d20;--shine:#ffd494}.tile:nth-child(5){--tint:#335f9e;--shine:#b9d7ff}.tile:nth-child(6){--tint:#7c375b;--shine:#f7bad7}.tile:nth-child(7){--tint:#236c65;--shine:#b3ebd1}.tile:nth-child(8){--tint:#4b3889;--shine:#d4bdff}.tile:last-child{background:radial-gradient(ellipse at 0 50%,#a6293c,transparent 65%),linear-gradient(120deg,#411820,#21121b)}.tile b{color:#ffe8ca}
-.nav{background:linear-gradient(#21151ff5,#110c13);border-color:#d7a65d}.nav button.active{color:#ffdc96;background:radial-gradient(ellipse at 50% 100%,#8c31774d,transparent 80%)}.panel,details,.photoCard{background:linear-gradient(145deg,#2a2026,#1b151b 78%);border-color:#8d6343}.alert{background:linear-gradient(145deg,#492027,#29151a);border-color:#c4555e}.canvasWrap{margin-top:0;box-shadow:0 0 0 3px #372131,0 0 0 4px #c6975e77,0 10px 22px #000a}.chaos-studio{padding:12px}.chaos-studio .formgrid{background:#140f16;border:1px solid #74553d;padding:8px 12px;border-radius:8px}.chaos-studio .actions{gap:7px}.chaos-studio .modebar button{min-height:47px}.camBadge{background:#1e1420dd;color:#ffe1a5}.scabby{background:radial-gradient(ellipse at 70% 40%,#fff1cc,#cfa06d);box-shadow:inset 0 0 0 3px #80502355,0 7px 18px #0009}.scabby h3{color:#352012}
-@media(min-width:650px){.hero .master-stage{max-width:570px;margin:auto}.hero .hero-copy{min-height:0}.hero .hero-actions{max-width:570px;margin:10px auto}}@media(max-width:370px){.hero .hero-copy{min-height:0}.master-type span{font-size:25px}.hero h1{font-size:26px}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#100c13" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Sinister Strokes by Cody Kelly. Private artwork, live ink previews and a tattoo artist’s workshop."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-chaos.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="stylesheet" href="./chaos.css?v=6.2" />
+    <link rel="stylesheet" href="./workshop.css" />
+    <link rel="preload" href="./sinister-master.webp" as="image" />
+    <title>Sinister Strokes · Cody Kelly</title>
+    <script src="./app.js?v=7.1" defer></script>
+    <script type="module" src="./intro.js?v=6.2"></script>
+  </head>
+  <body class="on-deck">
+    <header class="site-header">
+      <div class="masthead">
+        <button
+          type="button"
+          class="brandlock"
+          onclick="go('home')"
+          aria-label="Sinister Strokes command deck"
+        >
+          <img src="./icon-chaos.svg" alt="" width="43" height="43" />
+          <span><strong>Sinister Strokes</strong><small>BY CODY KELLY</small></span>
+        </button>
+        <span class="brand-motto">From chaos comes art.</span>
+        <button
+          class="intro-replay"
+          type="button"
+          id="replayIntro"
+          aria-label="Replay intro"
+          title="Replay intro"
+        >
+          <span aria-hidden="true">↺</span> Intro
+        </button>
+        <nav class="tool-nav" aria-label="App navigation">
+          <button type="button" onclick="go('home')"><span aria-hidden="true">←</span> Deck</button>
+          <button type="button" class="emergency-link" onclick="go('help')">Oh Shit</button>
+        </nav>
+      </div>
+    </header>
+    <main id="mainContent">
+      <section class="page" id="home" aria-labelledby="deckTitle">
+        <header class="deck-heading">
+          <div>
+            <p class="eyebrow">Command deck</p>
+            <h1 id="deckTitle" tabindex="-1">The Unholy <em>Workshop</em></h1>
+          </div>
+        </header>
+        <h2 class="deck-divider">Creative studios</h2>
+        <div class="tool-grid flagship-grid">
+          <button
+            type="button"
+            class="tool-key feature theme-live"
+            onclick="go('studio', 'live'); startCamera()"
+          >
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/live.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"
+                ><strong>Live Ink Preview</strong><small>Camera overlay</small></span
+              >
+              <span class="tool-arrow arrow-mark" aria-hidden="true"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="tool-key feature theme-overlay"
+            onclick="go('studio', 'overlay')"
+          >
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/overlay.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"
+                ><strong>Overlay Studio</strong><small>Photo mockups</small></span
+              >
+              <span class="tool-arrow arrow-mark" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
+        <h2 class="deck-divider">Workshop rooms</h2>
+        <div class="tool-grid module-grid">
+          <button type="button" class="tool-key module theme-portfolio" onclick="go('portfolio')">
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/portfolio.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"><strong>Portfolio</strong></span>
+            </span>
+          </button>
+          <button type="button" class="tool-key module theme-vault" onclick="go('vault')">
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/vault.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"><strong>Ink Vault</strong></span>
+            </span>
+          </button>
+          <button type="button" class="tool-key module theme-practice" onclick="go('practice')">
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/practice.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"><strong>Practice Lab</strong></span>
+            </span>
+          </button>
+          <button type="button" class="tool-key module theme-aftercare" onclick="go('aftercare')">
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/aftercare.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"><strong>Aftercare</strong></span>
+            </span>
+          </button>
+          <button type="button" class="tool-key module theme-tips" onclick="go('quiz')">
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/tips.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"><strong>Shit Nobody Tells You</strong></span>
+            </span>
+          </button>
+          <button type="button" class="tool-key module theme-help" onclick="go('help')">
+            <span class="tool-well">
+              <span class="tool-art" aria-hidden="true"
+                ><img src="./art/rooms/help.webp" alt="" width="506" height="334"
+              /></span>
+              <span class="tool-caption"><strong>Oh Shit</strong><small>Urgent help</small></span>
+            </span>
+          </button>
+        </div>
+        <aside class="scabby">
+          <button type="button" id="askScabby" aria-label="Another word from Scabby"><img src="./art/scabby.svg" alt="" width="45" height="35" /></button>
+          <div>
+            <strong>Scabby</strong>
+            <p id="quote" aria-live="polite"></p>
+          </div>
+        </aside>
+        <div class="utility-bar">
+          <button type="button" onclick="go('guide')">
+            Field guide <span class="arrow-mark" aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            id="toggleInstall"
+            aria-expanded="false"
+            aria-controls="deckSettings"
+          >
+            App &amp; storage <span aria-hidden="true">+</span>
+          </button>
+        </div>
+        <div id="deckSettings" hidden>
+          <div class="panel install-panel" id="installPanel">
+            <h3>Put Sinister Strokes on your home screen.</h3>
+            <button class="primary" id="installApp">Install app</button>
+            <details id="installSteps">
+              <summary>Manual installation</summary>
+              <p>
+                <b>Android:</b> Open in Chrome, tap ⋮, then Add to home screen or Install app.<br /><b
+                  >iPhone:</b
+                >
+                Open in Safari, tap Share, then Add to Home Screen.
+              </p>
+            </details>
+            <p id="installStatus" role="status" class="muted"></p>
+          </div>
+          <p class="notice" id="storageNote">
+            No login or server. Logs and permissioned photos stay in this browser, not encrypted or
+            backed up. Do not enter identifying client information.
+          </p>
+        </div>
+      </section>
 
+      <section class="page interior theme-guide" id="guide" aria-labelledby="guideTitle" hidden>
+        <header class="interior-heading">
+          <div>
+            <p class="eyebrow">Field guide</p>
+            <h2 id="guideTitle" tabindex="-1">The no-bullshit guide</h2>
+          </div>
+        </header>
+        <input
+          id="search"
+          placeholder="Search gloves, ink, allergies…"
+          aria-label="Search guide"
+          oninput="filterGuide()"
+        />
+        <div id="chapters"></div>
+        <div class="panel">
+          <h3>Official resources</h3>
+          <p>
+            <a
+              href="https://www.fda.gov/consumers/consumer-updates/think-you-ink-tattoo-safety"
+              target="_blank"
+              rel="noopener"
+              >FDA tattoo safety</a
+            >
+            ·
+            <a
+              href="https://www.fda.gov/cosmetics/cosmetic-products/tattoos-temporary-tattoos-permanent-makeup"
+              target="_blank"
+              rel="noopener"
+              >FDA ink safety alerts</a
+            >
+            ·
+            <a href="https://www.cdc.gov/hiv/prevention/pep.html" target="_blank" rel="noopener"
+              >CDC PEP</a
+            >
+          </p>
+          <small
+            >For design, photo previews and practice; not medical advice or authorization to tattoo.
+            <a href="https://pr.mo.gov/tattooing.asp" target="_blank" rel="noopener"
+              >Local requirements</a
+            >.</small
+          >
+        </div>
+      </section>
 
-/* CHAOS launch sequence and compact command deck */
-body.on-deck main{max-width:740px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}
-body.on-deck .nav{display:none}
-body.on-deck header{margin:0 0 10px;padding:8px 0 11px}
-body.on-deck header .brand{font-size:clamp(21px,6.3vw,40px)}
-body.on-deck header .eyebrow{font-size:9px}
-body.on-deck header small{font-size:9px}
-.deck-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 10px}
-.deck-heading h1{font:700 clamp(20px,5.4vw,30px)/1.1 Georgia,serif;letter-spacing:-.5px;margin:4px 0 0;color:#f9e0b2;text-shadow:0 2px #7f492d}
-.deck-heading .eyebrow{font-size:9px}
-.deck-small{font-size:11px;padding:7px 10px;min-height:40px;flex:none}
-.tiles.deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
-.deck-grid .tile{grid-column:auto;min-height:clamp(74px,12.5dvh,105px);padding:10px 8px 10px 53px;border-radius:12px;text-align:left;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
-.deck-grid .tile:before{content:"";position:absolute;z-index:-1;inset:3px;border:1px solid #ecc68e30;border-radius:8px;pointer-events:none}
-.deck-grid .tile .tile-icon{left:8px;top:50%;transform:translateY(-50%);color:var(--shine)}
-.deck-grid .tile .tile-icon .ui-icon{width:38px;height:38px}
-.deck-grid .tile b{font:700 clamp(14px,3.65vw,19px)/1.1 Georgia,serif;margin:0 0 4px;overflow-wrap:anywhere}
-.deck-grid .tile small{font:400 11px/1.2 system-ui;color:#dfcfc7}
-.deck-grid .deck-0{--tint:#168e9b;--shine:#aafff7}
-.deck-grid .deck-1{--tint:#8d3eb4;--shine:#f0c3ff}
-.deck-grid .deck-2{--tint:#b33865;--shine:#ffd1e2}
-.deck-grid .deck-3{--tint:#a56b28;--shine:#ffda95}
-.deck-grid .deck-4{--tint:#345b9f;--shine:#c1d9ff}
-.deck-grid .deck-5{--tint:#26775d;--shine:#aeeed0}
-.deck-grid .deck-6{--tint:#985325;--shine:#ffe1a3}
-.deck-grid .deck-7{--tint:#bb283e;--shine:#ffb7a5;background:radial-gradient(ellipse at 0 50%,#a6293c,transparent 75%),linear-gradient(120deg,#411820,#21121b);border-color:#c66d58}
-.deck-quote{display:flex;align-items:center;gap:9px;border:1px solid #a7794d;border-radius:9px;padding:7px 10px;background:linear-gradient(120deg,#2f1c25,#1d151b);box-shadow:inset 0 0 0 2px #1a1118}
-.quote-sigil{color:#eab76d;font-size:23px;flex:none}
-.deck-quote small{font-size:9px;letter-spacing:1.5px;color:#edbb7d;font-weight:800}
-.deck-quote p{font:italic 13px/1.3 Georgia,serif;color:#f5dfc1;margin:2px 0}
-.deck-utility{display:flex;justify-content:center;gap:10px;margin-top:8px}
-.deck-utility button{font-size:11px;min-height:38px;padding:6px 12px}
-#deckSettings[hidden]{display:none}
-#deckSettings .install-panel{margin:10px 0}
-.launch-splash[hidden]{display:none!important}
-.launch-splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#060408;color:#ffe0a5;padding:max(55px,env(safe-area-inset-top)) 12px max(30px,env(safe-area-inset-bottom));isolation:isolate;opacity:1;transition:opacity .48s ease,transform .48s ease}
-.launch-splash.leaving{opacity:0;transform:scale(1.025);pointer-events:none}
-.launch-atmosphere{position:absolute;inset:-18%;z-index:-1;overflow:hidden;pointer-events:none}
-.launch-atmosphere i{position:absolute;inset:0;opacity:0;animation:inkBloom 5.8s ease-out both}
-.launch-atmosphere i:nth-child(1){background:radial-gradient(ellipse at 12% 24%,#08b1c5a0,transparent 45%),radial-gradient(ellipse at 33% 80%,#162b9366,transparent 40%);transform-origin:20% 40%}
-.launch-atmosphere i:nth-child(2){background:radial-gradient(ellipse at 88% 26%,#ce187aa0,transparent 45%),radial-gradient(ellipse at 76% 90%,#ed372b77,transparent 42%);animation-delay:.18s;transform-origin:85% 40%}
-.launch-atmosphere i:nth-child(3){background:radial-gradient(ellipse at 50% 70%,#d38a2b60,transparent 38%),radial-gradient(ellipse at 50% 10%,#8138b655,transparent 40%);animation-delay:.45s}
-.launch-skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;min-height:44px;background:#171019e6;border-color:#c99860;color:#ffe4bd;font-size:12px}
-.launch-content{position:relative;width:min(100%,520px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:11px}
-.launch-kicker{font:700 10px/1.3 system-ui;letter-spacing:.27em;color:#f3c987;text-align:center;animation:launchText 1s .35s both}
-.launch-frame.hero{width:min(100%,calc(100dvh - 190px),520px);max-width:100%;padding:0;min-height:0;position:relative;overflow:hidden;border:1px solid #a66d3f;border-radius:15px;box-shadow:0 0 44px #b63b4938,0 0 20px #38acb03b,0 15px 35px #000;animation:logoReveal 2.5s cubic-bezier(.18,.62,.22,1) both}
-.launch-frame.hero:before{display:none}
-.launch-frame.hero .master-stage{border:0;border-radius:14px;width:100%;max-width:none;aspect-ratio:1;margin:0;overflow:hidden}
-.launch-frame.hero .master-stage .master-art{width:100%;height:100%;object-fit:contain}
-.launch-frame .master-fallback{height:100%;display:grid;align-content:center}
-.launch-frame .master-type span{font-size:clamp(19px,5.7vw,36px)}
-.launch-frame .master-type small{font-size:9px}
-.launch-frame .master-type strong{font-size:12px}
-.launch-shimmer{position:absolute;inset:-35%;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 40%,#fff4bc08 44%,#fff6d34d 49%,#fff4bc09 53%,transparent 57%);mix-blend-mode:screen;animation:goldSweep 2.2s 2.3s ease-in-out both}
-.launch-tag{font:700 clamp(12px,3.7vw,21px)/1.3 Georgia,serif;text-align:center;letter-spacing:.065em;color:#ffe1a8;text-shadow:0 2px #783b24,0 0 12px #db893b88;animation:launchText 1.25s 2.7s both}
-.launch-tag em{color:#ffba68;font-size:1.28em}
-.launch-progress{width: min(55%,180px);height:2px;background:#ae7a4333;border-radius:5px;overflow:hidden;margin-top:4px}
-.launch-progress span{display:block;height:100%;background:linear-gradient(90deg,#4adddf,#e05fae,#ffca72);box-shadow:0 0 7px #ffd18b;transform-origin:left;animation:launchProgress 6.2s linear both}
-@keyframes inkBloom{0%{opacity:0;transform:scale(.72) rotate(-8deg)}25%{opacity:.9}80%{opacity:.78;transform:scale(1.12) rotate(3deg)}100%{opacity:.52;transform:scale(1.16)}}
-@keyframes logoReveal{0%{opacity:0;transform:scale(.88);filter:brightness(.25) blur(5px)}38%{opacity:1;filter:brightness(.75) blur(0)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
-@keyframes goldSweep{0%{opacity:0;transform:translateX(-65%)}20%{opacity:.8}80%{opacity:.6}100%{opacity:0;transform:translateX(65%)}}
-@keyframes launchText{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-@keyframes launchProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(min-width:650px){.tiles.deck-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.deck-grid .tile{min-height:130px;padding:14px 8px;text-align:center;align-items:center}.deck-grid .tile .tile-icon{position:static;transform:none;display:block;margin-bottom:7px}.deck-grid .tile .tile-icon .ui-icon{width:42px;height:42px}}
-@media(max-height:710px){body.on-deck main{padding-top:5px}.deck-heading{margin:3px 0 7px}.deck-grid .tile{min-height:69px}.deck-quote{padding:5px 8px}.deck-utility{margin-top:5px}}
-@media(max-width:370px){.deck-grid .tile{padding-left:44px}.deck-grid .tile .tile-icon{left:6px}.deck-grid .tile .tile-icon .ui-icon{width:31px;height:31px}.deck-grid .tile small{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.launch-splash,.launch-splash *{animation:none!important;transition:none!important}.launch-atmosphere i{opacity:.55}.launch-shimmer{display:none}}
+      <section class="page interior theme-vault" id="vault" aria-labelledby="vaultTitle" hidden>
+        <header class="interior-heading">
+          <div><p class="eyebrow">Pigment archive</p><h2 id="vaultTitle" tabindex="-1">Ink Vault</h2></div>
+        </header>
+        <p class="room-intro">A label log, not a certification of safety. No bottle is automatically safe because it is sealed or in date.</p>
+        <div class="panel ledger">
+          <h3>Log a bottle</h3>
+          <form id="inkForm">
+            <div class="formgrid">
+              <div>
+                <label for="brand">Brand</label><input id="brand" required maxlength="80" />
+              </div>
+              <div>
+                <label for="color">Color</label><input id="color" required maxlength="80" />
+              </div>
+              <div>
+                <label for="lot">Lot / batch</label
+                ><input id="lot" maxlength="80" placeholder="Unknown? Leave blank" />
+              </div>
+              <div><label for="expiry">Expiry</label><input id="expiry" type="date" /></div>
+            </div>
+            <label for="status">Label status</label
+            ><select id="status">
+              <option>Unverified</option>
+              <option>Quarantined</option>
+              <option>Discarded</option>
+            </select>
+            <div class="actions"><button class="primary" type="submit">Add bottle</button></div>
+            <p role="status" id="inkReceipt"></p>
+          </form>
+          <a
+            href="https://www.fda.gov/cosmetics/cosmetic-products/tattoos-temporary-tattoos-permanent-makeup"
+            target="_blank"
+            rel="noopener"
+            >Open FDA alerts</a
+          >
+          <p class="muted">
+            Recall checks require internet. This app does not automatically check FDA records.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="stat" id="inkCount">0</div>
+          <small>Bottles logged</small>
+          <div id="inkList"></div>
+        </div>
+        <button onclick="exportData('ink')">Export ink log</button>
+      </section>
 
+      <section
+        class="page interior theme-practice"
+        id="practice"
+        aria-labelledby="practiceTitle"
+        hidden
+      >
+        <header class="interior-heading">
+          <div><p class="eyebrow">Sketchbook</p><h2 id="practiceTitle" tabindex="-1">Practice Lab</h2></div>
+        </header>
+        <p class="room-intro">Make your mistakes here. That’s literally the point.</p>
+        <div class="panel notebook">
+          <h3>New study</h3>
+          <form id="practiceForm">
+            <label for="design">Design / exercise</label
+            ><input id="design" required maxlength="100" placeholder="Rose outline, lettering…" />
+            <div class="formgrid">
+              <div><label for="day">Date</label><input id="day" type="date" required /></div>
+              <div>
+                <label for="minutes">Minutes</label
+                ><input id="minutes" type="number" min="1" max="1440" required value="30" />
+              </div>
+            </div>
+            <label for="notes">What worked? What needs work?</label
+            ><textarea
+              id="notes"
+              maxlength="1000"
+              rows="3"
+              placeholder="No names or client details"
+            ></textarea>
+            <div class="actions"><button class="primary" type="submit">Log practice</button></div>
+            <p role="status" id="practiceReceipt"></p>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="stat" id="practiceCount">0 min</div>
+          <small>Practice recorded</small>
+          <div id="practiceList"></div>
+        </div>
+        <button onclick="exportData('practice')">Export practice journal</button>
+      </section>
 
-/* The Unholy Workshop: isolated from launch splash */
-main #home .deck-heading{margin:8px 0 12px}
-main #home .deck-heading h1{font-size:clamp(25px,7vw,38px);line-height:1;letter-spacing:-.05em;text-shadow:0 2px #8b502c,0 4px 13px #000}
-main #home .deck-heading .eyebrow{letter-spacing:.22em;color:#d1a66c}
-main #home .deck-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-main #home .deck-grid .deck-tile{grid-column:span 2;min-width:0;min-height:112px;height:clamp(105px,14.8dvh,142px);padding:0;display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:9px;border:1px solid #a7865a;background:radial-gradient(ellipse at 65% 35%,color-mix(in srgb,var(--tint) 80%,transparent),transparent 74%),repeating-linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 5px),linear-gradient(150deg,#372429,#130f18 75%);box-shadow:inset 0 0 0 2px #0b090d,inset 0 0 0 3px #c2955c75,0 5px 10px #000b;transition:transform .16s,box-shadow .2s,border-color .2s}
-main #home .deck-grid .deck-tile:before{inset:5px;border-color:#ecc68e32;z-index:2;border-radius:5px}
-main #home .deck-grid .deck-tile:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 22%,#09070c22 44%,#0d0912ed 77%,#0d0912 100%);pointer-events:none}
-main #home .deck-grid .deck-0,main #home .deck-grid .deck-1{grid-column:span 3;min-height:138px;height:clamp(138px,18.5dvh,176px)}
-main #home .deck-grid .deck-7{background:radial-gradient(ellipse at 70% 30%,#9c263b,transparent 75%),linear-gradient(140deg,#471725,#1a0d14);border-color:#e88979}
-main #home .workshop-art{position:absolute;inset:0 0 auto;width:100%;height:78%;overflow:visible;filter:drop-shadow(0 3px 4px #0008);transform-origin:60% 45%;transition:transform .25s,filter .2s;pointer-events:none}
-main #home .deck-0 .workshop-art,main #home .deck-1 .workshop-art{height:88%}
-main #home .workshop-num{position:absolute;top:8px;left:8px;font:700 9px/1 system-ui;color:#efce99;letter-spacing:.12em;z-index:3}
-main #home .workshop-notch{position:absolute;right:7px;top:7px;font:12px/1 Georgia;color:var(--shine);z-index:3;text-shadow:0 0 7px var(--shine)}
-main #home .workshop-copy{position:absolute;z-index:3;left:8px;right:8px;bottom:9px;display:block;text-align:left;font-size:inherit}
-main #home .workshop-copy b{font:700 clamp(12px,3.3vw,17px)/1.05 Georgia,serif;color:#fff1d6;margin:0;text-shadow:0 2px 4px #000;overflow-wrap:normal}
-main #home .deck-0 b,main #home .deck-1 b{font-size:clamp(18px,4.8vw,25px);letter-spacing:-.04em}
-main #home .workshop-copy small{display:block;margin-top:4px;font:10px/1.14 system-ui;color:#e1d4ce}
-main #home .deck-tile:not(:disabled):active{transform:translateY(3px) scale(.97);border-color:var(--shine);box-shadow:inset 0 3px 16px #000d,0 0 14px var(--shine)}
-main #home .deck-tile:active .workshop-art{transform:scale(1.08);filter:brightness(1.35)}
-main #home .workshop-oracle{margin-top:3px;border-color:#a8754a;background:linear-gradient(120deg,#39232a,#1c1521);box-shadow:inset 0 0 0 2px #120c13,0 4px 12px #0007;min-height:47px}
-main #home .workshop-oracle .quote-sigil{font-size:28px;color:#ffe0a7;text-shadow:0 0 10px #b37b48}
-main #home .workshop-oracle p{font-size:12px}
-main #home .deck-utility button{min-height:44px}
-main .workshop-room{position:relative;isolation:isolate;overflow:hidden;margin:0 0 12px;padding:14px 12px;border:1px solid #ac8050;border-radius:12px;background:radial-gradient(ellipse at 86% 43%,color-mix(in srgb,var(--room) 28%,transparent),transparent 72%),repeating-linear-gradient(132deg,#ffffff05 0 1px,transparent 1px 5px),#1a121b;box-shadow:inset 0 0 0 2px #120d13,inset 0 0 0 3px #b28a5355,0 8px 20px #0008}
-main .workshop-room .room-art{position:absolute;inset:0 0 0 auto;width:48%;z-index:-1;opacity:.85;display:grid;align-items:center;pointer-events:none}
-main .workshop-room .room-art .workshop-art{width:100%;height:auto}
-main .workshop-room .room-heading{max-width:75%;text-shadow:0 2px 8px #000}
-main .workshop-room .room-label{font:800 9px/1.1 system-ui;letter-spacing:.2em;color:var(--room);margin:0 0 7px}
-main .workshop-room .eyebrow{font-size:9px;letter-spacing:.12em;color:#e1bc86}
-main .workshop-room h2{font-size:clamp(26px,7vw,43px);margin:5px 0;line-height:1.03}
-main .workshop-room .room-motto{font:italic 12px/1.3 Georgia,serif;color:#f4e3cf;margin:7px 0 0;max-width:95%}
-main #portfolio .photoCard{border:3px ridge #b88e56;border-radius:5px;background:linear-gradient(145deg,#3a1d2a,#181018);box-shadow:0 7px 16px #000a}
-main #portfolio .photoCard img{border-bottom:2px solid #a87b4d;background:#08060b}
-main #portfolio .panel{border-left:3px solid #d05e85;background:radial-gradient(ellipse at 100% 0,#5a193a55,transparent 60%),#21151e}
-main #vault .panel{border-left:3px solid #d7a75a;background:radial-gradient(ellipse at 100% 0,#81572938,transparent 70%),#211b17}
-main #vault .entry{border-top:1px solid #a8784266;background:linear-gradient(90deg,#a8793810,transparent);padding-inline:7px}
-main #practice .panel{border-left:3px solid #749fd1;background:radial-gradient(ellipse at 100% 0,#294b8344,transparent 70%),repeating-linear-gradient(0deg,#89b4e707 0 1px,transparent 1px 22px),#191a27}
-main #quiz details,main #guide details{border-left:3px solid #bd8654;background:linear-gradient(115deg,#39251e,#21191c 80%);box-shadow:0 4px 9px #0006}
-main #quiz summary,main #guide summary{color:#f7d5aa}
-main #studio .chaos-studio{border:1px solid #7b628a;background:radial-gradient(ellipse at 90% 0,#63377944,transparent 45%),#181520;padding:10px;box-shadow:inset 0 0 0 2px #110e17,0 10px 22px #0008}
-main #studio .canvasWrap{border:2px solid #c2ab84;box-shadow:0 0 0 3px #251c34,0 0 0 4px #b89b6c66,0 0 24px #7b4b9d55,0 8px 18px #000c}
-main #studio .modebar{padding:7px;background:#100f18;border:1px solid #58445f;border-radius:7px}
-main #studio .formgrid{border-color:#665278;background:linear-gradient(150deg,#21192b,#15121b)}
-main #aftercare .panel{border-left:3px solid #61b88e;background:linear-gradient(125deg,#20352c,#191b1d 80%)}
-main #help .alert{border:2px solid #dc776f;background:linear-gradient(125deg,#4a1e29,#26141b);box-shadow:0 5px 12px #0008}
-main #help a[href^="tel:"]{display:inline-block;padding:10px 13px;border:1px solid #f5968b;border-radius:6px;color:#fff0db;font-weight:800;background:#702730}
-main .page:not(#home) button:not(:disabled):active{transform:translateY(2px) scale(.985)}
-main .page:not(#home) .workshop-aside{font-size:12px;color:#e7c58c;font-style:italic;border-left:2px solid #b58a52;padding:5px 9px;margin:9px 0}
-main .workshop-feedback{animation:workshopConfirm .65s ease-out}
-@keyframes workshopConfirm{0%{box-shadow:0 0 0 1px #f7d7a5}45%{box-shadow:0 0 0 3px #d7b77d88,0 0 21px #dfbe6b66}100%{box-shadow:none}}
-@media(min-width:650px){main #home .deck-grid .deck-tile{height:150px}main #home .deck-grid .deck-0,main #home .deck-grid .deck-1{height:192px}main #home .workshop-copy b{font-size:18px}main #home .deck-0 b,main #home .deck-1 b{font-size:26px}main #home .workshop-copy small{font-size:12px}}
-@media(max-width:360px){main #home .deck-grid{gap:6px}main #home .workshop-copy{left:6px;right:6px;bottom:7px}main #home .workshop-copy b{font-size:12px}main #home .workshop-copy small{font-size:9px}main #home .deck-0 b,main #home .deck-1 b{font-size:17px}}
-@media(max-height:690px){main #home .deck-grid .deck-tile{height:105px;min-height:100px}main #home .deck-grid .deck-0,main #home .deck-grid .deck-1{height:127px;min-height:120px}}
-@media(prefers-reduced-motion:reduce){main #home .deck-tile,main #home .workshop-art,main .page:not(#home) button{transition:none!important}main .workshop-feedback{animation:none!important}}
+      <section class="page interior theme-tips" id="quiz" aria-labelledby="quizTitle" hidden>
+        <header class="interior-heading">
+          <div><p class="eyebrow">Bench notes</p><h2 id="quizTitle" tabindex="-1">Shit Nobody Tells You</h2></div>
+        </header>
+        <p class="room-intro">Things worth knowing before you learn them the expensive way.</p>
+        <div class="actions" id="tipFilters"></div>
+        <div id="tipList"></div>
+        <div class="panel">
+          <h3>Digital color lab</h3>
+          <p class="muted">
+            Compare design colors and their grayscale values. Not a recipe for ink mixing or healed
+            color.
+          </p>
+          <div class="formgrid">
+            <div>
+              <label for="swatchA">Color A</label
+              ><input id="swatchA" type="color" value="#bd3e49" />
+            </div>
+            <div>
+              <label for="swatchB">Color B</label
+              ><input id="swatchB" type="color" value="#d8b57d" />
+            </div>
+          </div>
+          <div id="swatchView" class="swatches"></div>
+          <p class="muted" id="valueNote"></p>
+        </div>
+      </section>
 
-</style></head><body><svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs>
-<linearGradient id="metal" x2=".7" y2="1"><stop stop-color="#ffe4aa"/><stop offset=".48" stop-color="#c18a45"/><stop offset="1" stop-color="#704323"/></linearGradient>
-<linearGradient id="bone" x2=".6" y2="1"><stop stop-color="#fff0ce"/><stop offset=".55" stop-color="#d5b783"/><stop offset="1" stop-color="#745133"/></linearGradient>
-<linearGradient id="blood" x2=".7" y2="1"><stop stop-color="#e36e60"/><stop offset=".45" stop-color="#a32932"/><stop offset="1" stop-color="#3c1219"/></linearGradient>
-<symbol id="rose" viewBox="0 0 100 100"><g stroke="#17100e" stroke-width="2" stroke-linejoin="round"><path fill="#69735a" d="M25 60Q2 53 2 81Q23 82 35 70M70 57Q98 47 96 79Q78 85 66 71M45 76Q26 87 44 99Q57 93 58 78"/><path fill="url(#blood)" d="M50 12Q70-3 81 18Q99 25 89 45Q103 68 77 75Q65 94 45 83Q19 91 11 70Q-4 48 12 32Q9 9 32 12Z"/><path fill="#9b2831" d="M20 33Q38 18 50 34Q69 17 81 35Q90 52 71 63Q62 79 44 72Q23 78 20 57Z"/><path fill="#d85552" d="M27 43Q36 27 54 31Q75 31 76 48Q66 69 45 60Q27 62 27 43Z"/><path fill="#7c1e26" d="M38 44Q49 31 64 43Q68 54 53 56Q39 53 38 44Z"/><path fill="none" stroke="#f18a72" d="M13 33Q24 25 32 27M16 64Q24 73 35 72M76 25Q88 29 87 39M62 76Q75 72 78 64"/></g></symbol>
-<symbol id="skull" viewBox="0 0 120 130"><g stroke="#211610" stroke-width="2.3" stroke-linejoin="round"><path fill="url(#bone)" d="M60 7C25 4 8 27 8 57Q8 82 29 94L35 113Q43 125 60 126Q79 124 86 111L91 92Q112 81 112 57C112 27 94 7 60 7Z"/><path fill="#35261f" d="M15 58Q22 38 47 44Q58 55 46 74Q26 85 15 58ZM105 58Q98 38 73 44Q62 55 74 74Q94 85 105 58Z"/><path fill="#2a1d18" d="M60 69Q53 76 49 86Q58 90 60 84Q63 91 72 86Q66 75 60 69Z"/><path fill="#a17e53" d="M22 80Q26 94 40 96L41 110M98 80Q94 94 80 96L79 110"/><path fill="#efdbb3" d="M38 99Q59 94 83 99L81 112Q60 120 39 112Z"/><path fill="none" d="M48 98V115M59 97V117M70 98V115M39 106Q60 111 82 106M21 37Q29 24 42 22M75 21Q89 24 98 38M60 8L54 20L63 29L57 39M29 91L35 86M91 91L85 86"/><path fill="none" stroke="#fff0cf" d="M24 32Q36 14 55 15M70 14Q93 16 102 42M13 65Q15 78 23 83"/></g></symbol>
-<symbol id="dagger" viewBox="0 0 70 180"><g stroke="#201611" stroke-width="2.2" stroke-linejoin="round"><path fill="url(#metal)" d="M35 2Q48 8 40 18L41 61L29 61L30 18Q22 8 35 2Z"/><path fill="none" d="M29 24L41 17M29 34L41 27M29 44L41 37M29 54L41 47"/><path fill="url(#metal)" d="M5 63Q12 49 35 60Q58 49 65 63L60 72Q44 64 35 75Q26 64 10 72Z"/><path fill="#b9b6a5" d="M22 73L48 73L35 177Z"/><path fill="#6e6d62" d="M35 74L48 73L35 177Z"/><path fill="#a92d33" d="M35 58L42 65L35 72L28 65Z"/></g></symbol>
-<symbol id="i-camera" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6 14H15L19 9H29L33 14H42V39H6Z"/><circle cx="24" cy="26" r="8"/><path d="M35 19H38"/></g></symbol>
-<symbol id="i-layers" viewBox="0 0 48 48"><g fill="#201918" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 31L24 42L44 31L24 20Z"/><path d="M4 24L24 35L44 24L24 13Z"/><path d="M4 17L24 28L44 17L24 6Z"/></g><use href="#rose" x="15" y="9" width="18" height="18"/></symbol>
-<symbol id="i-book" viewBox="0 0 48 48"><g fill="#3c2720" stroke="currentColor" stroke-width="2"><rect x="10" y="5" width="30" height="38" rx="3"/><path d="M15 5V43M5 12H14M5 22H14M5 32H14M33 25H44V32H33Z"/></g><use href="#rose" x="18" y="10" width="18" height="18"/></symbol>
-<symbol id="i-vault" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3"><rect x="5" y="5" width="38" height="38" rx="4"/><rect x="10" y="10" width="28" height="28" rx="3"/><circle cx="24" cy="24" r="8"/><path d="M24 12V36M12 24H36M16 16L32 32M32 16L16 32"/></g></symbol>
-<symbol id="i-pen" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M9 36L13 23L33 3L45 15L25 35L9 39ZM13 23L25 35M29 7L41 19M9 39L5 43"/><path d="M21 15L33 27"/></g></symbol>
-<symbol id="i-bulb" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.3"><path d="M16 34Q16 29 10 23A14 14 0 1 1 38 23Q32 29 32 34ZM17 38H31M20 42H28M24 1V5M3 12L7 15M45 12L41 15M24 34V22L18 17M24 22L30 17"/></g></symbol>
-<symbol id="i-care" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2.2" fill="none"><rect x="7" y="15" width="34" height="27" rx="6"/><path d="M11 15V8H37V15M24 21V36M17 28H31"/></g></symbol>
-<symbol id="i-help" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 37H38L35 17Q24 4 13 17ZM6 37H42V43H6ZM24 2V8M3 12L8 16M45 12L40 16"/><path d="M24 16V28M24 31V34"/></g></symbol>
-<symbol id="i-home" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 22L24 5L44 22M10 18V41H38V18M20 41V28H28V41"/></g></symbol>
-<symbol id="i-photo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="7" width="38" height="34" rx="4"/><circle cx="33" cy="17" r="4"/><path d="M5 34L18 20L31 35L37 29L43 35"/></g></symbol>
-</defs></svg><main><header><div class="brandlock"><div class="eyebrow">✦ BY CODY KELLY ✦</div><div class="brand">SINISTER STROKES</div><small>FROM CHAOS COMES ART.</small></div><button class="emergency" onclick="go('help')"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-help"/></svg><span>Oh shit</span></button></header>
-<section class="page" id="home"><div class="deck-heading"><div><div class="eyebrow">THE UNHOLY WORKSHOP</div><h1>Make good shit.</h1></div><button id="replayIntro" class="deck-small" aria-label="Replay animated intro" title="Replay intro">✦ Intro</button></div><div class="tiles deck-grid"><button class="tile deck-tile deck-0" onclick="go('studio');startCamera()"><span class="workshop-num" aria-hidden="true">01</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt0metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt0lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt0glow"><stop stop-color="#1bd8d3" stop-opacity=".48"/><stop offset="1" stop-color="#1bd8d3" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt0glow)"/><g stroke="#1bd8d3" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#1bd8d3" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(116 55)"><circle r="49" fill="#0a1c25" stroke="#98774e" stroke-width="5"/><circle r="41" fill="url(#deckArt0metal)" stroke="#d5e9d3" stroke-width="1"/><circle r="33" fill="#071a26" stroke="#4edfd5" stroke-width="2"/><circle r="25" fill="url(#deckArt0lens)" stroke="#b9fff3"/><path d="M-15 -12 Q0 -25 18 -8M-18 12Q-1 25 16 13" fill="none" stroke="#a7fff8" stroke-width="2" opacity=".7"/><circle cx="-8" cy="-9" r="6" fill="#fff" opacity=".55"/><path d="M-52 -22v-14h15M37 -36h15v14M-52 22v14h15M37 36h15V22" fill="none" stroke="#86f4e8" stroke-width="1.5"/><circle r="56" fill="none" stroke="#a9f7f2" stroke-dasharray="2 8" opacity=".6"/></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Live ink preview</b><small>See it before you ink it</small></span></button><button class="tile deck-tile deck-1" onclick="go('studio')"><span class="workshop-num" aria-hidden="true">02</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt1metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt1lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt1glow"><stop stop-color="#bd69f6" stop-opacity=".48"/><stop offset="1" stop-color="#bd69f6" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt1glow)"/><g stroke="#bd69f6" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#bd69f6" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(113 51)"><path d="M-50 -26L16 -48L53 5L-13 29Z" fill="#21132e" stroke="#9e75bc" stroke-width="2"/><path d="M-49 -10L12 -32L55 21L-10 44Z" fill="#301b46" stroke="#e0a8fa" stroke-width="2"/><path d="M-32 2L18 -15L44 18L-5 36Z" fill="#d2a7ed" fill-opacity=".15" stroke="#c393e8"/><g transform="rotate(-18)"><path d="M-16 17Q-34 -4 -10 -9Q-7 -28 7 -12Q27 -18 24 3Q17 22 -1 27Z" fill="none" stroke="#ffdfb2" stroke-width="2"/><path d="M-5 14Q-18 -3 -2 -5Q5 -16 12 -4Q23 9 6 15L-5 14M0 24L-9 39M0 24L15 33" fill="none" stroke="#ee9dc9" stroke-width="2"/></g><path d="M43 -36L53 -26L13 12L5 14L8 6Z" fill="url(#deckArt1metal)" stroke="#f8d7a0"/></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Overlay studio</b><small>Layer. Twist. Refine.</small></span></button><button class="tile deck-tile deck-2" onclick="go('portfolio')"><span class="workshop-num" aria-hidden="true">03</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt2metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt2lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt2glow"><stop stop-color="#e34f88" stop-opacity=".48"/><stop offset="1" stop-color="#e34f88" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt2glow)"/><g stroke="#e34f88" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#e34f88" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(114 50)"><path d="M-50 -33H34V40H-50Z" fill="#29121d" stroke="#7a4930" stroke-width="3"/><path d="M-37 -42H43V31H-37Z" fill="url(#deckArt2metal)" stroke="#e9bb78" stroke-width="2"/><rect x="-31" y="-36" width="68" height="61" rx="2" fill="#110a15" stroke="#9b6137" stroke-width="3"/><path d="M-18 12Q-30 -4 -11 -12Q-7 -30 6 -17Q23 -24 25 -7Q32 9 10 16Q1 22 -18 12Z" fill="#8f234d" stroke="#ef91b1" stroke-width="1.5"/><path d="M-10 6Q-19 -8 -6 -7Q3 -18 11 -8Q21 -3 8 5Q0 14 -10 6M5 16L3 24M5 18L-9 23" fill="none" stroke="#ffd9ad" stroke-width="1.5"/><path d="M-41 -46l8 8m80 -8l-8 8m8 73l-8 -8m-88 8l8 -8" stroke="#ffe1ac" stroke-width="2"/></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Portfolio</b><small>The private gallery</small></span></button><button class="tile deck-tile deck-3" onclick="go('vault')"><span class="workshop-num" aria-hidden="true">04</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt3metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt3lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt3glow"><stop stop-color="#efb45d" stop-opacity=".48"/><stop offset="1" stop-color="#efb45d" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt3glow)"/><g stroke="#efb45d" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#efb45d" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(115 53)"><rect x="-49" y="-39" width="96" height="78" rx="10" fill="url(#deckArt3metal)" stroke="#f4c981" stroke-width="2"/><rect x="-42" y="-32" width="82" height="64" rx="6" fill="#21170f" stroke="#9e7240" stroke-width="2"/><circle cx="-16" r="26" fill="#3e2c1d" stroke="#d9af6a" stroke-width="3"/><circle cx="-16" r="19" fill="none" stroke="#af844a" stroke-dasharray="2 4"/><path d="M-16 -18V18M-34 0H2M-28 -12L-4 12M-28 12L-4 -12" stroke="#d9af6a" stroke-width="3"/><circle cx="-16" r="6" fill="#f8cb82"/><g transform="translate(14 3)"><rect x="-1" y="-20" width="12" height="8" rx="2" fill="#ebc285"/><rect x="-3" y="-12" width="16" height="31" rx="4" fill="#831f45" stroke="#e5b877"/><rect x="17" y="-20" width="10" height="8" rx="2" fill="#ebc285"/><rect x="15" y="-12" width="14" height="31" rx="4" fill="#137d82" stroke="#e5b877"/><path d="M-1 3H11M17 3H27" stroke="#efc48c" stroke-width="6"/></g></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Ink vault</b><small>Know your ink</small></span></button><button class="tile deck-tile deck-4" onclick="go('practice')"><span class="workshop-num" aria-hidden="true">05</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt4metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt4lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt4glow"><stop stop-color="#6aa9ed" stop-opacity=".48"/><stop offset="1" stop-color="#6aa9ed" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt4glow)"/><g stroke="#6aa9ed" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#6aa9ed" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(115 55) rotate(-8)"><path d="M-43 -39H27L39 -27V37H-43Z" fill="#253958" stroke="#9bc8ee" stroke-width="2"/><path d="M-34 -31H21M-34 -23H29M-34 -15H29M-34 -7H29M-34 1H29M-34 9H29M-34 17H29M-34 25H29" stroke="#80b6de" opacity=".25"/><path d="M-23 14C-42 -15 -5 -31 12 -13S30 24 7 22S-20 1 -3 -4S21 3 11 12" fill="none" stroke="#e9d8c1" stroke-width="2"/><g transform="rotate(38 35 6)"><rect x="29" y="-39" width="13" height="70" rx="4" fill="url(#deckArt4metal)" stroke="#c8e4fd"/><path d="M29 27H42L35 42Z" fill="#acd7f7"/><path d="M35 42V49" stroke="#fff"/></g></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Practice lab</b><small>Make mistakes here</small></span></button><button class="tile deck-tile deck-5" onclick="go('aftercare')"><span class="workshop-num" aria-hidden="true">06</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt5metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt5lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt5glow"><stop stop-color="#75d6a1" stop-opacity=".48"/><stop offset="1" stop-color="#75d6a1" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt5glow)"/><g stroke="#75d6a1" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#75d6a1" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(114 52)"><path d="M-7 37Q-26 5 -13 -33M-7 37Q12 2 38 -30M-7 37Q-1 3 7 -34" fill="none" stroke="#9bcda0" stroke-width="2"/><path d="M-17 -15Q-48 -30 -41 -3Q-31 13 -17 -15M-10 7Q-40 2 -35 24Q-15 27 -10 7M7 -6Q37 -27 34 -4Q24 13 7 -6M10 8Q40 1 32 22Q14 27 10 8M-10 -31Q-20 -54 -3 -40Q11 -31 -10 -31M38 -30Q52 -44 49 -23Q41 -12 38 -30" fill="#287653" stroke="#87d6a4" stroke-width="1.2"/><path d="M-5 -24H13V-16Q26 -10 26 4V31Q26 38 18 38H-12Q-20 38 -20 31V4Q-20 -10 -5 -16Z" fill="#163e36" fill-opacity=".93" stroke="#bde7bc" stroke-width="2"/><rect x="-7" y="-32" width="22" height="10" rx="2" fill="url(#deckArt5metal)" stroke="#e7ca90"/><path d="M-12 5H18V24H-12Z" fill="#c9d8ab"/><path d="M3 8V21M-4 14H10" stroke="#23664d" stroke-width="3"/></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Aftercare</b><small>Care that matters</small></span></button><button class="tile deck-tile deck-6" onclick="go('quiz')"><span class="workshop-num" aria-hidden="true">07</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt6metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt6lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt6glow"><stop stop-color="#e8a357" stop-opacity=".48"/><stop offset="1" stop-color="#e8a357" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt6glow)"/><g stroke="#e8a357" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#e8a357" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(112 53) rotate(-8)"><rect x="-39" y="-42" width="79" height="80" rx="4" fill="#542714" stroke="#d29b58" stroke-width="3"/><path d="M-33 -36H34V32H-33Z" fill="#402317" stroke="#a66c39"/><path d="M-29 -32H29V28H-29Z" fill="none" stroke="#d0a267" stroke-dasharray="2 3"/><path d="M-26 -34V32" stroke="#b68a59" stroke-width="4"/><circle r="20" fill="#9b572e" fill-opacity=".3" stroke="#e7b66e"/><path d="M-15 0Q0 -17 15 0Q0 17 -15 0Z" fill="#d9af70" stroke="#fee3ab"/><circle r="5" fill="#341912"/><path d="M-17 -22L-21 -29M17 -22L21 -29M-17 22L-21 29M17 22L21 29" stroke="#ddb170" stroke-width="2"/><path d="M41 -21h6v42h-6" fill="url(#deckArt6metal)" stroke="#f0c186"/></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Shit nobody tells you</b><small>Hard-earned wisdom</small></span></button><button class="tile deck-tile deck-7" onclick="go('help')"><span class="workshop-num" aria-hidden="true">08</span><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="deckArt7metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="deckArt7lens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="deckArt7glow"><stop stop-color="#ff6468" stop-opacity=".48"/><stop offset="1" stop-color="#ff6468" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#deckArt7glow)"/><g stroke="#ff6468" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#ff6468" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(116 54)"><path d="M-35 28H35L28 37H-28Z" fill="url(#deckArt7metal)" stroke="#ffb5a0"/><path d="M-28 25L-23 -20Q-20 -38 0 -38Q20 -38 23 -20L28 25Z" fill="#531724" stroke="#f07770" stroke-width="2"/><path d="M-21 22L-15 -18Q-12 -28 0 -28Q12 -28 15 -18L21 22Z" fill="#d73342" opacity=".6"/><path d="M-7 -20Q-15 -8 -13 11" fill="none" stroke="#ffdfc6" stroke-width="4" opacity=".7"/><path d="M0 -46V-56M-37 -34L-47 -44M37 -34L47 -44M-41 -8H-54M41 -8H54" stroke="#ffb3a0" stroke-width="3" stroke-linecap="round"/><path d="M-10 10H10M0 0V20" stroke="#ffe4c5" stroke-width="4"/></g></svg><span class="workshop-notch" aria-hidden="true">✦</span><span class="workshop-copy"><b>Oh shit button</b><small>Emergency reference</small></span></button></div><div class="deck-quote workshop-oracle"><span class="quote-sigil" aria-hidden="true">☾</span><div><small>SCABBY SAYS</small><p id="quote"></p></div></div><div class="deck-utility"><button onclick="go('guide')">Field guide</button><button id="toggleInstall" aria-expanded="false" aria-controls="deckSettings">App &amp; storage</button></div><div id="deckSettings" hidden><div class="panel install-panel" id="installPanel"><div class="eyebrow">KEEP IT CLOSE</div><h3>Put Sinister Strokes on your home screen.</h3><p class="muted">Free. Full-screen. One tap away.</p><button class="primary" id="installApp"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-home"/></svg> Install app</button><details id="installSteps"><summary>Manual installation</summary><p><b>Android:</b> Open in Chrome, tap ⋮, then Add to home screen or Install app.<br><b>iPhone:</b> Open in Safari, tap Share, then Add to Home Screen.</p></details><p id="installStatus" role="status" class="muted"></p></div><div class="notice" id="storageNote">No login or server. Logs and permissioned photos stay in this browser, not encrypted or backed up. Do not enter identifying client information.</div></div></section>
-<section class="page" id="guide" hidden><div class="workshop-room room-guide" style="--room:#e8a357"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArtguidemetal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArtguidelens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArtguideglow"><stop stop-color="#e8a357" stop-opacity=".48"/><stop offset="1" stop-color="#e8a357" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArtguideglow)"/><g stroke="#e8a357" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#e8a357" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(112 53) rotate(-8)"><rect x="-39" y="-42" width="79" height="80" rx="4" fill="#542714" stroke="#d29b58" stroke-width="3"/><path d="M-33 -36H34V32H-33Z" fill="#402317" stroke="#a66c39"/><path d="M-29 -32H29V28H-29Z" fill="none" stroke="#d0a267" stroke-dasharray="2 3"/><path d="M-26 -34V32" stroke="#b68a59" stroke-width="4"/><circle r="20" fill="#9b572e" fill-opacity=".3" stroke="#e7b66e"/><path d="M-15 0Q0 -17 15 0Q0 17 -15 0Z" fill="#d9af70" stroke="#fee3ab"/><circle r="5" fill="#341912"/><path d="M-17 -22L-21 -29M17 -22L21 -29M-17 22L-21 29M17 22L21 29" stroke="#ddb170" stroke-width="2"/><path d="M41 -21h6v42h-6" fill="url(#roomArtguidemetal)" stroke="#f0c186"/></g></svg></div><div class="room-heading"><div class="room-label">THE FIELD MANUAL</div><div class="eyebrow">01 / Field manual</div><h2>The no-bullshit guide</h2></div></div><input id="search" placeholder="Search gloves, ink, allergies…" aria-label="Search guide" oninput="filterGuide()"><div id="chapters"></div><div class="panel"><h3>Official resources</h3><p><a href="https://www.fda.gov/consumers/consumer-updates/think-you-ink-tattoo-safety" target="_blank" rel="noopener">FDA tattoo safety</a> · <a href="https://www.fda.gov/cosmetics/cosmetic-products/tattoos-temporary-tattoos-permanent-makeup" target="_blank" rel="noopener">FDA ink safety alerts</a> · <a href="https://www.cdc.gov/hiv/prevention/pep.html" target="_blank" rel="noopener">CDC PEP</a></p><small>For design, photo previews and practice; not medical advice or authorization to tattoo. <a href="https://pr.mo.gov/tattooing.asp" target="_blank" rel="noopener">Local requirements</a>.</small></div></section>
-<section class="page" id="vault" hidden><div class="workshop-room room-vault" style="--room:#efb45d"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArtvaultmetal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArtvaultlens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArtvaultglow"><stop stop-color="#efb45d" stop-opacity=".48"/><stop offset="1" stop-color="#efb45d" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArtvaultglow)"/><g stroke="#efb45d" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#efb45d" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(115 53)"><rect x="-49" y="-39" width="96" height="78" rx="10" fill="url(#roomArtvaultmetal)" stroke="#f4c981" stroke-width="2"/><rect x="-42" y="-32" width="82" height="64" rx="6" fill="#21170f" stroke="#9e7240" stroke-width="2"/><circle cx="-16" r="26" fill="#3e2c1d" stroke="#d9af6a" stroke-width="3"/><circle cx="-16" r="19" fill="none" stroke="#af844a" stroke-dasharray="2 4"/><path d="M-16 -18V18M-34 0H2M-28 -12L-4 12M-28 12L-4 -12" stroke="#d9af6a" stroke-width="3"/><circle cx="-16" r="6" fill="#f8cb82"/><g transform="translate(14 3)"><rect x="-1" y="-20" width="12" height="8" rx="2" fill="#ebc285"/><rect x="-3" y="-12" width="16" height="31" rx="4" fill="#831f45" stroke="#e5b877"/><rect x="17" y="-20" width="10" height="8" rx="2" fill="#ebc285"/><rect x="15" y="-12" width="14" height="31" rx="4" fill="#137d82" stroke="#e5b877"/><path d="M-1 3H11M17 3H27" stroke="#efc48c" stroke-width="6"/></g></g></svg></div><div class="room-heading"><div class="room-label">THE PIGMENT VAULT</div><div class="eyebrow">02 / Supplies</div><h2>The ink vault</h2><p class="room-motto">Know your shit before you use your shit.</p></div></div><p class="muted">A label log, not a certification of safety. No bottle is automatically safe because it is sealed or in date.</p><div class="panel"><form id="inkForm"><div class="formgrid"><div><label for="brand">Brand</label><input id="brand" required maxlength="80"></div><div><label for="color">Color</label><input id="color" required maxlength="80"></div><div><label for="lot">Lot / batch</label><input id="lot" maxlength="80" placeholder="Unknown? Leave blank"></div><div><label for="expiry">Expiry</label><input id="expiry" type="date"></div></div><label for="status">Label status</label><select id="status"><option>Unverified</option><option>Quarantined</option><option>Discarded</option></select><div class="actions"><button class="primary" type="submit">Add bottle</button></div></form><a href="https://www.fda.gov/cosmetics/cosmetic-products/tattoos-temporary-tattoos-permanent-makeup" target="_blank" rel="noopener">Open FDA alerts ↗</a><p class="muted">Recall checks require internet. This app does not automatically check FDA records.</p></div><div class="panel"><div class="stat" id="inkCount">0</div><small>Bottles logged</small><div id="inkList"></div></div><button onclick="exportData('ink')">Export ink log</button></section>
-<section class="page" id="practice" hidden><div class="workshop-room room-practice" style="--room:#6aa9ed"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArtpracticemetal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArtpracticelens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArtpracticeglow"><stop stop-color="#6aa9ed" stop-opacity=".48"/><stop offset="1" stop-color="#6aa9ed" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArtpracticeglow)"/><g stroke="#6aa9ed" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#6aa9ed" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(115 55) rotate(-8)"><path d="M-43 -39H27L39 -27V37H-43Z" fill="#253958" stroke="#9bc8ee" stroke-width="2"/><path d="M-34 -31H21M-34 -23H29M-34 -15H29M-34 -7H29M-34 1H29M-34 9H29M-34 17H29M-34 25H29" stroke="#80b6de" opacity=".25"/><path d="M-23 14C-42 -15 -5 -31 12 -13S30 24 7 22S-20 1 -3 -4S21 3 11 12" fill="none" stroke="#e9d8c1" stroke-width="2"/><g transform="rotate(38 35 6)"><rect x="29" y="-39" width="13" height="70" rx="4" fill="url(#roomArtpracticemetal)" stroke="#c8e4fd"/><path d="M29 27H42L35 42Z" fill="#acd7f7"/><path d="M35 42V49" stroke="#fff"/></g></g></svg></div><div class="room-heading"><div class="room-label">THE WORKBENCH</div><div class="eyebrow">03 / Skill development</div><h2>Practice lab</h2><p class="room-motto">Make your mistakes here. That's literally the point.</p></div></div><p>Fake skin. Real progress. Practice drawing, line consistency, design layout and shading studies without risking a person's skin.</p><div class="panel"><form id="practiceForm"><label for="design">Design / exercise</label><input id="design" required maxlength="100" placeholder="Rose outline, lettering…"><div class="formgrid"><div><label for="day">Date</label><input id="day" type="date" required></div><div><label for="minutes">Minutes</label><input id="minutes" type="number" min="1" max="1440" required value="30"></div></div><label for="notes">What worked? What needs work?</label><textarea id="notes" maxlength="1000" rows="3" placeholder="No names or client details"></textarea><div class="actions"><button class="primary" type="submit">Log practice</button></div></form></div><div class="panel"><div class="stat" id="practiceCount">0 min</div><small>Practice recorded</small><div id="practiceList"></div></div><button onclick="exportData('practice')">Export practice journal</button></section>
-<section class="page" id="quiz" hidden><div class="workshop-room room-quiz" style="--room:#e8a357"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArtquizmetal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArtquizlens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArtquizglow"><stop stop-color="#e8a357" stop-opacity=".48"/><stop offset="1" stop-color="#e8a357" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArtquizglow)"/><g stroke="#e8a357" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#e8a357" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(112 53) rotate(-8)"><rect x="-39" y="-42" width="79" height="80" rx="4" fill="#542714" stroke="#d29b58" stroke-width="3"/><path d="M-33 -36H34V32H-33Z" fill="#402317" stroke="#a66c39"/><path d="M-29 -32H29V28H-29Z" fill="none" stroke="#d0a267" stroke-dasharray="2 3"/><path d="M-26 -34V32" stroke="#b68a59" stroke-width="4"/><circle r="20" fill="#9b572e" fill-opacity=".3" stroke="#e7b66e"/><path d="M-15 0Q0 -17 15 0Q0 17 -15 0Z" fill="#d9af70" stroke="#fee3ab"/><circle r="5" fill="#341912"/><path d="M-17 -22L-21 -29M17 -22L21 -29M-17 22L-21 29M17 22L21 29" stroke="#ddb170" stroke-width="2"/><path d="M41 -21h6v42h-6" fill="url(#roomArtquizmetal)" stroke="#f0c186"/></g></svg></div><div class="room-heading"><div class="room-label">THE FORBIDDEN JOURNAL</div><div class="eyebrow">04 / The good stuff</div><h2>Shit nobody tells you.</h2><p class="room-motto">Hard-earned knowledge. No overpriced life lessons.</p></div></div><p>No homework. Just things worth knowing before you learn them the expensive way.</p><div class="actions" id="tipFilters"></div><div id="tipList"></div><div class="panel"><h3>Digital color lab</h3><p class="muted">Compare design colors and their grayscale values. Not a recipe for ink mixing or healed color.</p><div class="formgrid"><div><label for="swatchA">Color A</label><input id="swatchA" type="color" value="#bd3e49"></div><div><label for="swatchB">Color B</label><input id="swatchB" type="color" value="#d8b57d"></div></div><div id="swatchView" class="swatches"></div><p class="muted" id="valueNote"></p></div></section>
-<section class="page" id="portfolio" hidden><div class="workshop-room room-portfolio" style="--room:#e34f88"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArtportfoliometal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArtportfoliolens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArtportfolioglow"><stop stop-color="#e34f88" stop-opacity=".48"/><stop offset="1" stop-color="#e34f88" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArtportfolioglow)"/><g stroke="#e34f88" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#e34f88" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(114 50)"><path d="M-50 -33H34V40H-50Z" fill="#29121d" stroke="#7a4930" stroke-width="3"/><path d="M-37 -42H43V31H-37Z" fill="url(#roomArtportfoliometal)" stroke="#e9bb78" stroke-width="2"/><rect x="-31" y="-36" width="68" height="61" rx="2" fill="#110a15" stroke="#9b6137" stroke-width="3"/><path d="M-18 12Q-30 -4 -11 -12Q-7 -30 6 -17Q23 -24 25 -7Q32 9 10 16Q1 22 -18 12Z" fill="#8f234d" stroke="#ef91b1" stroke-width="1.5"/><path d="M-10 6Q-19 -8 -6 -7Q3 -18 11 -8Q21 -3 8 5Q0 14 -10 6M5 16L3 24M5 18L-9 23" fill="none" stroke="#ffd9ad" stroke-width="1.5"/><path d="M-41 -46l8 8m80 -8l-8 8m8 73l-8 -8m-88 8l8 -8" stroke="#ffe1ac" stroke-width="2"/></g></svg></div><div class="room-heading"><div class="room-label">THE PRIVATE GALLERY</div><div class="eyebrow">07 / Private gallery</div><h2>The portfolio.</h2><p class="room-motto">Even chaos has to start somewhere.</p></div></div><p>Keep a visual record of your art, not your clients' identities.</p><div class="panel"><form id="photoForm"><label for="photoFile">Photo (permission required)</label><input type="file" id="photoFile" accept="image/*" required><label for="photoTitle">Artwork title</label><input id="photoTitle" required maxlength="80"><label for="photoStage">Stage</label><select id="photoStage"><option>Artwork</option><option>Synthetic practice</option><option>Fresh work photo</option><option>Healed work photo</option><option>Design mockup</option></select><label for="photoNotes">Art notes, no names or identifying details</label><textarea id="photoNotes" rows="2" maxlength="500"></textarea><label class="checkline"><input type="checkbox" required> I have permission and removed identifying details.</label><button class="primary">Save photo</button><p id="photoStatus" role="status" class="muted"></p></form></div><label for="photoFilter">Filter gallery</label><select id="photoFilter"><option>All stages</option><option>Artwork</option><option>Synthetic practice</option><option>Fresh work photo</option><option>Healed work photo</option><option>Design mockup</option></select><div id="photoGallery" class="gallery"></div><p class="muted">Photos are saved locally, not encrypted or synced. Download backups separately. Clearing browser data deletes this gallery.</p></section>
-<section class="page" id="studio" hidden><div class="workshop-room room-studio" style="--room:#1bd8d3"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArtstudiometal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArtstudiolens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArtstudioglow"><stop stop-color="#1bd8d3" stop-opacity=".48"/><stop offset="1" stop-color="#1bd8d3" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArtstudioglow)"/><g stroke="#1bd8d3" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#1bd8d3" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(116 55)"><circle r="49" fill="#0a1c25" stroke="#98774e" stroke-width="5"/><circle r="41" fill="url(#roomArtstudiometal)" stroke="#d5e9d3" stroke-width="1"/><circle r="33" fill="#071a26" stroke="#4edfd5" stroke-width="2"/><circle r="25" fill="url(#roomArtstudiolens)" stroke="#b9fff3"/><path d="M-15 -12 Q0 -25 18 -8M-18 12Q-1 25 16 13" fill="none" stroke="#a7fff8" stroke-width="2" opacity=".7"/><circle cx="-8" cy="-9" r="6" fill="#fff" opacity=".55"/><path d="M-52 -22v-14h15M37 -36h15v14M-52 22v14h15M37 36h15V22" fill="none" stroke="#86f4e8" stroke-width="1.5"/><circle r="56" fill="none" stroke="#a9f7f2" stroke-dasharray="2 8" opacity=".6"/></g></svg></div><div class="room-heading"><div class="room-label">THE OPTICAL CHAMBER</div><div class="eyebrow">08 / DESIGN WORKSHOP</div><h2>Live Ink Studio</h2><p class="room-motto">Reality is negotiable. A good mockup beats guessing.</p></div></div><p>Try it on before you commit. Digital mockups only, not skin-tracking AR or a prediction of healed results.</p><div class="panel chaos-studio"><video id="cameraVideo" autoplay playsinline muted hidden></video><div class="canvasWrap"><canvas id="overlayCanvas" width="900" height="650" aria-label="Live camera and artwork preview"></canvas><span id="cameraBadge" class="camBadge">PHOTO MODE</span></div><div class="actions modebar"><button class="primary" id="startCam">◉ Start live camera</button><button id="freezeCam" disabled>❚❚ Freeze frame</button><button id="stopCam" disabled>Stop camera</button></div><div class="actions"><button id="switchCam" disabled>Switch camera</button><label class="checkline"><input type="checkbox" id="mirrorCam"> Mirror camera</label><label class="checkline"><input type="checkbox" id="showGrid"> Grid</label></div><label for="baseFile">Or import a base photo</label><input type="file" id="baseFile" accept="image/*"><label for="layerFile">Add your tattoo design (PNG or JPG)</label><input type="file" id="layerFile" accept="image/*"><div class="actions"><button id="removeLayer">Remove design</button><button id="fitLayer">Recenter</button><button id="flipLayer">Flip design</button></div><div class="actions"><button id="moveMode" class="primary" aria-pressed="true">✥ Move design</button><button id="drawMode" aria-pressed="false">✎ Sketch</button><button id="undoStroke">Undo sketch</button><button id="clearStrokes">Clear sketch</button></div><div class="formgrid"><div><label for="layerOpacity">Opacity <span id="opacityLabel"></span></label><input id="layerOpacity" type="range" min="0" max="100" value="75"></div><div><label for="layerScale">Size <span id="scaleLabel"></span></label><input id="layerScale" type="range" min="5" max="250" value="65"></div><div><label for="layerRotation">Rotation <span id="rotationLabel"></span></label><input id="layerRotation" type="range" min="-180" max="180" value="0"></div><div><label for="blendMode">Background mode</label><select id="blendMode"><option value="source-over">Normal (PNG)</option><option value="multiply">Blend white paper / JPG</option></select></div><div><label for="layerX">Horizontal</label><input id="layerX" type="range" min="0" max="100" value="50"></div><div><label for="layerY">Vertical</label><input id="layerY" type="range" min="0" max="100" value="50"></div><div><label for="penColor">Sketch color</label><input id="penColor" type="color" value="#bd3e49"></div><div><label for="penSize">Sketch size</label><input id="penSize" type="range" min="1" max="40" value="6"></div></div><div class="actions"><button id="exportOverlay" class="primary">Download mockup</button><button id="saveOverlay">Save to portfolio</button><button id="resetOverlay">Start over</button></div><p id="studioStatus" role="status" class="muted">Use the rear camera or import a photo to start. Camera access requires permission and a supported secure browser (HTTPS).</p></div><div class="panel"><h3>The camera isn't psychic.</h3><p>Move and size the design with your finger and sliders. It stays in screen coordinates, not attached to the body. Hold the phone steady and freeze a frame when the composition looks right. Only photograph people with permission; crop identifying details before saving. Actual cover-ups or rework need a qualified practitioner.</p></div></section>
-<section class="page" id="aftercare" hidden><div class="workshop-room room-aftercare" style="--room:#75d6a1"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArtaftercaremetal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArtaftercarelens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArtaftercareglow"><stop stop-color="#75d6a1" stop-opacity=".48"/><stop offset="1" stop-color="#75d6a1" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArtaftercareglow)"/><g stroke="#75d6a1" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#75d6a1" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(114 52)"><path d="M-7 37Q-26 5 -13 -33M-7 37Q12 2 38 -30M-7 37Q-1 3 7 -34" fill="none" stroke="#9bcda0" stroke-width="2"/><path d="M-17 -15Q-48 -30 -41 -3Q-31 13 -17 -15M-10 7Q-40 2 -35 24Q-15 27 -10 7M7 -6Q37 -27 34 -4Q24 13 7 -6M10 8Q40 1 32 22Q14 27 10 8M-10 -31Q-20 -54 -3 -40Q11 -31 -10 -31M38 -30Q52 -44 49 -23Q41 -12 38 -30" fill="#287653" stroke="#87d6a4" stroke-width="1.2"/><path d="M-5 -24H13V-16Q26 -10 26 4V31Q26 38 18 38H-12Q-20 38 -20 31V4Q-20 -10 -5 -16Z" fill="#163e36" fill-opacity=".93" stroke="#bde7bc" stroke-width="2"/><rect x="-7" y="-32" width="22" height="10" rx="2" fill="url(#roomArtaftercaremetal)" stroke="#e7ca90"/><path d="M-12 5H18V24H-12Z" fill="#c9d8ab"/><path d="M3 8V21M-4 14H10" stroke="#23664d" stroke-width="3"/></g></svg></div><div class="room-heading"><div class="room-label">THE CARE ROOM</div><div class="eyebrow">05 / Care reference</div><h2>Aftercare central</h2></div></div><div class="panel"><h3>For an existing tattoo</h3><div id="careText"><p>Wash your hands before touching the tattoo. Follow the dressing instructions from your qualified practitioner; different dressings have different wear times. Gently wash with mild soap and water, pat dry with a clean towel, and use a thin layer of fragrance-free moisturizer if advised.</p><p>Do not scratch, pick, soak, swim or expose the healing area to direct sun. Avoid harsh products and friction. Once fully healed, protect it with sunscreen.</p><p>Seek medical care promptly for worsening or spreading redness, warmth, swelling, pain, pus, red streaks, fever or chills. Call 911 for difficulty breathing, throat or tongue swelling, collapse or uncontrolled bleeding.</p></div><div class="actions"><button class="primary" onclick="copyCare()">Copy instructions</button><button onclick="shareCare()">Share</button></div><div id="copyStatus" role="status" class="muted"></div></div><p class="muted">General information only. A clinician should assess suspected infections or allergic reactions.</p></section>
-<section class="page" id="help" hidden><div class="workshop-room room-help" style="--room:#ff6468"><div class="room-art"><svg class="workshop-art" viewBox="0 0 190 112" aria-hidden="true" focusable="false"><defs><linearGradient id="roomArthelpmetal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#402b24"/><stop offset=".23" stop-color="#e7c58b"/><stop offset=".48" stop-color="#725033"/><stop offset=".78" stop-color="#f5d9a0"/><stop offset="1" stop-color="#493124"/></linearGradient><radialGradient id="roomArthelplens"><stop stop-color="#a0fff5"/><stop offset=".3" stop-color="#2cb5c1"/><stop offset=".65" stop-color="#175473"/><stop offset="1" stop-color="#06101c"/></radialGradient><radialGradient id="roomArthelpglow"><stop stop-color="#ff6468" stop-opacity=".48"/><stop offset="1" stop-color="#ff6468" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="56" rx="75" ry="56" fill="url(#roomArthelpglow)"/><g stroke="#ff6468" fill="none" opacity=".23"><circle cx="116" cy="54" r="51"/><circle cx="116" cy="54" r="45" stroke-dasharray="1 4"/><circle cx="116" cy="34" r="20"/><circle cx="133" cy="44" r="20"/><circle cx="133" cy="64" r="20"/><circle cx="116" cy="74" r="20"/><circle cx="99" cy="64" r="20"/><circle cx="99" cy="44" r="20"/></g><g fill="#ff6468" opacity=".62"><path d="M0 92Q33 44 61 64T101 41Q69 75 38 84T0 112Z"/><path d="M190 5Q162 3 156 28Q176 16 190 24Z"/><circle cx="48" cy="45" r="2.6"/><circle cx="170" cy="83" r="2"/><circle cx="176" cy="91" r="1.5"/><circle cx="32" cy="98" r="3"/></g><g transform="translate(116 54)"><path d="M-35 28H35L28 37H-28Z" fill="url(#roomArthelpmetal)" stroke="#ffb5a0"/><path d="M-28 25L-23 -20Q-20 -38 0 -38Q20 -38 23 -20L28 25Z" fill="#531724" stroke="#f07770" stroke-width="2"/><path d="M-21 22L-15 -18Q-12 -28 0 -28Q12 -28 15 -18L21 22Z" fill="#d73342" opacity=".6"/><path d="M-7 -20Q-15 -8 -13 11" fill="none" stroke="#ffdfc6" stroke-width="4" opacity=".7"/><path d="M0 -46V-56M-37 -34L-47 -44M37 -34L47 -44M-41 -8H-54M41 -8H54" stroke="#ffb3a0" stroke-width="3" stroke-linecap="round"/><path d="M-10 10H10M0 0V20" stroke="#ffe4c5" stroke-width="4"/></g></svg></div><div class="room-heading"><div class="room-label">EMERGENCY REFERENCE</div><div class="eyebrow">06 / Emergency reference</div><h2>Oh shit. Now what?</h2></div></div><div class="panel alert"><h3>Call 911 now</h3><p>Difficulty breathing, throat or tongue swelling, collapse, or bleeding that cannot be controlled with direct pressure.</p><a href="tel:911">Call emergency services</a></div><div class="panel alert"><h3>Get medical care promptly</h3><p>Worsening or spreading redness, heat, swelling, pain, pus, red streaks, fever or chills. Do not try to cover up a possible infection with more ink or treat it yourself.</p></div><div class="panel"><h3>Needlestick or blood exposure</h3><p>Wash exposed cuts or skin with soap and water. Flush eyes or other mucous membranes with clean water. Seek urgent medical evaluation immediately for HIV, hepatitis B and hepatitis C exposure. HIV PEP, when indicated, must begin within 72 hours; earlier is better. Do not wait for symptoms.</p><a href="https://www.cdc.gov/hiv/prevention/pep.html" target="_blank" rel="noopener">CDC PEP guidance ↗</a></div><div class="panel"><h3>Suspected contaminated ink</h3><p>Stop using it. Retain the label and lot details, isolate the product and contact the supplier and FDA. Seek medical evaluation for anyone with symptoms.</p><a href="https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program" target="_blank" rel="noopener">Report a product problem to FDA ↗</a></div><p class="muted">No hero shit. Medical professionals are there for a reason.</p></section>
-</main><nav class="nav" aria-label="App navigation"><button data-tab="home" onclick="go('home')"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-home"/></svg><span class="nav-label">Home</span></button><button data-tab="studio" onclick="go('studio')"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-camera"/></svg><span class="nav-label">Studio</span></button><button data-tab="portfolio" onclick="go('portfolio')"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-photo"/></svg><span class="nav-label">Photos</span></button><button data-tab="quiz" onclick="go('quiz')"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bulb"/></svg><span class="nav-label">Tips</span></button><button data-tab="vault" onclick="go('vault')"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-vault"/></svg><span class="nav-label">Ink</span></button><button data-tab="help" onclick="go('help')"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-help"/></svg><span class="nav-label">Help</span></button></nav><div id="launchSplash" class="launch-splash" role="dialog" aria-modal="true" aria-label="Sinister Strokes animated introduction" hidden><div class="launch-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div><button id="skipIntro" class="launch-skip">Skip intro ↗</button><div class="launch-content"><div class="launch-kicker">✦ &nbsp; BY CODY KELLY &nbsp; ✦</div><div class="launch-frame hero"><div class="master-stage"><div class="master-fallback"><svg class="chaos-emblem" viewBox="0 0 320 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gold tattoo machine surrounded by sacred geometry and colored ink"><defs><linearGradient id="chaosMetal" x1="0" x2="1" y1="0" y2=".7"><stop stop-color="#77401b"/><stop offset=".22" stop-color="#ffdb8b"/><stop offset=".45" stop-color="#b46c27"/><stop offset=".7" stop-color="#ffedb2"/><stop offset="1" stop-color="#a55a21"/></linearGradient><radialGradient id="chaosHalo"><stop stop-color="#d58425" stop-opacity=".23"/><stop offset="1" stop-color="#d58425" stop-opacity="0"/></radialGradient><linearGradient id="chaosCoil"><stop stop-color="#410c19"/><stop offset=".47" stop-color="#f14335"/><stop offset="1" stop-color="#551016"/></linearGradient></defs><circle cx="160" cy="150" r="149" fill="url(#chaosHalo)"/><g fill="none" stroke="#e5af60" stroke-width="1.2"><circle cx="160" cy="150" r="137"/><circle cx="160" cy="150" r="129" stroke-dasharray="1 5" stroke-width="2"/><circle cx="160" cy="150" r="108"/><circle cx="160" cy="150" r="54"/><circle cx="214.00" cy="150.00" r="54"/><circle cx="187.00" cy="196.77" r="54"/><circle cx="133.00" cy="196.77" r="54"/><circle cx="106.00" cy="150.00" r="54"/><circle cx="133.00" cy="103.23" r="54"/><circle cx="187.00" cy="103.23" r="54"/></g><g fill="#ffe2a3" stroke="#9c5f28" stroke-width=".7"><circle cx="160" cy="13" r="10"/><path d="M120 19a9 9 0 1 0 8 13 9 9 0 0 1-8-13M200 19a9 9 0 1 1-8 13 9 9 0 0 0 8-13"/><circle cx="23" cy="150" r="3"/><circle cx="297" cy="150" r="3"/><circle cx="160" cy="287" r="3"/></g><g stroke="#24130e" stroke-width="3" stroke-linejoin="round"><path d="M124 88h71v99h-71z" fill="url(#chaosMetal)"/><rect x="129" y="103" width="25" height="64" rx="5" fill="url(#chaosCoil)"/><rect x="166" y="103" width="25" height="64" rx="5" fill="url(#chaosCoil)"/><path d="M120 96h79v9h-79zm0 67h79v11h-79z" fill="url(#chaosMetal)"/><path d="M137 91q40-1 43-34 3-16 16-12 14 5 0 20-9 17-16 42l-35 44-12-8 30-42z" fill="url(#chaosMetal)"/><path d="M154 175h20v37h-20zM146 211h36l-11 25h-14z" fill="url(#chaosMetal)"/><path d="M164 235v21" fill="none" stroke="#fff0ce" stroke-width="3"/><path d="M164 254q-11 13-4 19 5 4 10-1 5-5-6-18" fill="#e51c36"/><circle cx="195" cy="55" r="6" fill="#f1ce88"/><path d="M136 111v47m6-47v47m31-47v47m7-47v47" stroke="#f7aa7855" stroke-width="1.2"/></g><g fill="#ffdc99"><path d="M52 150l5-11 5 11-5 11zM263 150l5-11 5 11-5 11z"/><circle cx="106" cy="103" r="3"/><circle cx="214" cy="103" r="3"/><circle cx="106" cy="197" r="3"/><circle cx="214" cy="197" r="3"/></g></svg><div class="master-type"><span>SINISTER STROKES</span><small>BY CODY KELLY</small><strong>FROM CHAOS COMES ART.</strong></div></div><img class="master-art" id="masterArtwork" src="./sinister-master.webp" alt="Sinister Strokes by Cody Kelly. From chaos comes art. Gold tattoo machine, flower-of-life geometry, lunar phases and crimson rose surrounded by vibrant ink." hidden onload="this.hidden=false;this.previousElementSibling.hidden=true" onerror="this.hidden=true"></div><span class="launch-shimmer" aria-hidden="true"></span></div><div class="launch-tag">FROM <em>CHAOS</em> COMES ART.</div><div class="launch-progress" aria-hidden="true"><span></span></div></div></div><script>
-const $=id=>document.getElementById(id);const chapters=[['Know when to stop','Health red flags, allergies, skin problems and medications','Skin that is infected, inflamed, sunburned or damaged needs time to heal. A clinician should advise on bleeding disorders, immune suppression, diabetes, allergies, pregnancy or medication concerns. Never advise anyone to stop prescribed medication. Avoid high-strength numbing creams; excessive topical anesthetic can cause serious toxicity.'],['Your gloves are not magic','Cross-contamination and hygiene','Bloodborne pathogens can travel through contaminated gloves, surfaces and equipment. Hand hygiene, fresh single-use gloves, sterile single-use needles, approved sharps containers and appropriate disinfectants are basic infection-control principles. Disinfectants must stay wet for their labeled contact time. Proper infection-control and sterilization training are essential.'],['Germs don’t give a shit','Bloodborne pathogens and training','HIV, hepatitis B and hepatitis C can spread through blood exposure. Reusing needles or contaminated equipment is unsafe. A disposable cover is not a substitute for cleaning and disinfection. Seek formal bloodborne-pathogen training and discuss hepatitis B vaccination with a clinician.'],['Cheap ink. Expensive mistakes.','Ink labels, contamination and recall checks','Avoid unidentified, recalled, expired or damaged products. Keep original labels, brand, color and lot numbers. Even sealed ink may contain microbes. The FDA has not approved pigments for injection into skin. Check FDA alerts; do not assume a marketplace listing proves safety.'],['Keep your art, not their business','Photo privacy and honest presentation','Ask permission before photographing or sharing work. Remove faces, names and identifying details. Label fresh, healed, practice and digital mockup images honestly. Keep originals separately and avoid using unsecured apps for sensitive records.'],['No hero shit. Get help.','Aftercare, blood exposure and emergencies','Worsening redness, pain, pus, fever or red streaks need medical evaluation. Breathing difficulty, throat swelling or collapse warrant 911. After possible blood exposure seek urgent medical evaluation immediately; HIV PEP, if indicated, must start within 72 hours.'],['Fake skin. Real skill.','Practice and artistic development','Build a drawing portfolio, practice clean shapes and consistent lettering on synthetic skin, compare photographs of practice pieces and note what to improve. Focus on one skill at a time. Seek feedback and qualified instruction.']];
-function filterGuide(){let q=$('search').value.toLowerCase().trim();$('chapters').replaceChildren();for(const [title,sub,body] of chapters){if(![title,sub,body].join(' ').toLowerCase().includes(q))continue;let d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p'),caption=document.createElement('small');s.textContent=title;caption.textContent=sub;p.textContent=body;d.append(s,caption,p);if(q)d.open=true;$('chapters').append(d)}if(!$('chapters').children.length)$('chapters').textContent='No matches. Try another word.'}filterGuide();function go(id){document.body.classList.toggle('on-deck',id==='home');if(id!=='studio')stopCamera();document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===id);if(b.dataset.tab===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0)}
-let state={ink:[],practice:[]};let storageOK=true;try{let test='inkcheck_test';localStorage.setItem(test,'1');localStorage.removeItem(test);for(let k of Object.keys(state)){let saved=JSON.parse(localStorage.getItem('inkcheck_cody_'+k)||'[]');if(Array.isArray(saved))state[k]=saved}}catch(e){storageOK=false;$('storageNote').textContent='This browser blocks local storage for this file. Entries are temporary; export your logs before closing.'}function save(k){if(storageOK)try{localStorage.setItem('inkcheck_cody_'+k,JSON.stringify(state[k]))}catch(e){storageOK=false;$('storageNote').textContent='Storage unavailable. Export logs before closing.'}render(k)}function today(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}$('day').value=today();$('inkForm').onsubmit=e=>{e.preventDefault();state.ink.unshift({brand:$('brand').value.trim(),color:$('color').value.trim(),lot:$('lot').value.trim(),expiry:$('expiry').value,status:$('status').value});save('ink');e.target.reset()};$('practiceForm').onsubmit=e=>{e.preventDefault();state.practice.unshift({design:$('design').value.trim(),date:$('day').value,minutes:Number($('minutes').value),notes:$('notes').value.trim()});save('practice');e.target.reset();$('day').value=today()};function render(k){let list=$(k==='ink'?'inkList':'practiceList');list.replaceChildren();if(k==='ink')$('inkCount').textContent=state.ink.length;else $('practiceCount').textContent=state.practice.reduce((a,b)=>a+Number(b.minutes||0),0)+' min';if(!state[k].length){let p=document.createElement('p');p.className='muted';p.textContent='Nothing logged yet.';list.append(p)}state[k].forEach((r,i)=>{let entry=document.createElement('div');entry.className='entry';let content=document.createElement('div'),b=document.createElement('b'),p=document.createElement('div'),tag=document.createElement('div');b.textContent=k==='ink'?r.brand+' / '+r.color:r.design;p.className='muted';p.textContent=k==='ink'?'Lot: '+(r.lot||'UNKNOWN')+' · Exp: '+(r.expiry||'UNKNOWN'):r.date+' · '+r.minutes+' min';tag.className='tag';tag.textContent=k==='ink'?(r.status==='Discarded'?'Discarded':r.expiry&&r.expiry<today()?'Expired — do not use':!r.lot||!r.expiry?'Incomplete label — quarantine':r.status):r.notes||'Practice logged';if(k==='ink'&&tag.textContent!=='Unverified')tag.classList.add('danger');content.append(b,p,tag);let actions=document.createElement('div');if(k==='ink'&&r.status!=='Discarded'){let btn=document.createElement('button');btn.textContent=r.status==='Quarantined'?'Discard':'Quarantine';btn.onclick=()=>{r.status=r.status==='Quarantined'?'Discarded':'Quarantined';save(k)};actions.append(btn)}let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this entry?')){state[k].splice(i,1);save(k)}};actions.append(del);entry.append(content,actions);list.append(entry)})}render('ink');render('practice');function exportData(k){let data=new Blob([JSON.stringify(state[k],null,2)],{type:'application/json'}),url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download='sinister-strokes-'+k+'-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-const tips=[['Design','The squint test','Shrink the drawing until it is thumbnail-sized. If the silhouette turns into mush, simplify it.'],['Design','A mirror is a cheap asshole','Flip artwork horizontally to expose uneven lettering and lopsided shapes.'],['Design','Blank space is not wasted space','Negative space separates shapes; fine details may lose clarity over time.'],['Design','Black and white before the rainbow','Two different colors can share nearly the same lightness. Compare them in the Color Lab.'],['Design','The spelling tax','Check every letter and date against the original written reference.'],['Design','Do not marry the first draft','Try three small compositions before polishing one.'],['Existing work','More black is not always the answer','Try negative-space frames or a new focal point digitally. Actual cover-ups require qualified assessment.'],['Existing work','Fresh is not final','Fresh photos may look shiny or swollen; healed work shows how the design settled.'],['Existing work','Photoshop is not skin','Digital opacity cannot predict how real pigment and skin will behave.'],['Photos','Stop murdering the evidence with filters','Heavy contrast and color filters distort the real artwork. Keep an unedited original.'],['Photos','Same angle, different day','Use consistent framing, neutral lighting and a simple background for visual comparisons.'],['Supplies','A label beats a sales pitch','Avoid unknown, recalled or damaged products. Sealed inks may still be contaminated. Quarantine questionable bottles and check FDA alerts.'],['Supplies','Cheap gear is not cheap twice','Prioritize traceable supplies and quality synthetic practice materials rather than huge mystery kits.'],['Safety','The clean-looking trap','Pathogens do not announce themselves. Formal infection-control training matters.'],['Safety','Do not play dermatologist','Worsening redness, heat, pain, pus or fever needs medical evaluation. Breathing difficulty or throat swelling means 911.'],["Design","The 10-foot test","Look at your artwork from across the room. Can you tell what it is before you see the details? Make the focal point obvious."],["Design","Three versions beat one expensive obsession","Make a simple, medium and detailed version of the same artwork. Compare them at the same size instead of polishing the first draft forever."],["Existing work","Try the silhouette before the detail","In Overlay Studio, use a simple transparent shape or a rough sketch first. Compare how the addition balances the old composition before investing time in a finished drawing."],["Existing work","Take a breath and freeze the damn thing","Live preview moves with the phone, not the body. Freeze a frame, compare a couple of design positions, and save separate mockups so you can review them without camera movement."],["Existing work","White paper is not part of the design","Use Blend White Paper in the camera studio for black line drawings on a white background. Transparent PNGs are better for colored designs when you want the colors to remain visible."],["Photos","Save the before, not just the after","Keep a permissioned, non-identifying original image and a separate edited mockup. It is much easier to compare alternatives when you haven't overwritten the starting point."],["Photos","Make your portfolio work for you","Give related images a consistent artwork title and mark the stage. Use the gallery to find patterns in composition and visual clarity over time."],["Supplies","Buy fewer things, learn more from them","For synthetic practice, keep notes about which materials behaved consistently. Change one variable at a time when comparing practice supplies."],["Design","Don't let symmetry bully you","Flip your sketch to find accidental imbalances, then decide whether the asymmetry is intentional. Not every good composition needs to look like a Rorschach test."]];let tipCat='All';function showTips(){let fs=$('tipFilters'),ls=$('tipList');fs.replaceChildren();ls.replaceChildren();for(let cat of ['All',...new Set(tips.map(t=>t[0]))]){let b=document.createElement('button');b.textContent=cat;b.classList.toggle('primary',cat===tipCat);b.onclick=()=>{tipCat=cat;showTips()};fs.append(b)}for(let [cat,title,body] of tips){if(tipCat!=='All'&&cat!==tipCat)continue;let d=document.createElement('details'),h=document.createElement('summary'),p=document.createElement('p');h.textContent=title;p.textContent=body;d.append(h,p);ls.append(d)}}showTips();function swatches(){let b=$('swatchView');b.replaceChildren();let vals=[];for(let id of ['swatchA','swatchB']){let h=$(id).value;let rgb=h.slice(1).match(/../g).map(x=>parseInt(x,16));vals.push(Math.round(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]));let d=document.createElement('div');d.style.background=h;b.append(d)}for(let v of vals){let d=document.createElement('div');d.style.background='rgb('+v+','+v+','+v+')';b.append(d)}$('valueNote').textContent='Approximate grayscale values: '+vals.join(' vs ')+' / 255. Compare the lower row for visual separation.'}for(let id of ['swatchA','swatchB'])$(id).oninput=swatches;swatches();function care(){return $('careText').innerText}async function copyCare(){try{await navigator.clipboard.writeText(care());$('copyStatus').textContent='Copied.'}catch(e){let r=document.createRange();r.selectNodeContents($('careText'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);$('copyStatus').textContent='Text selected. Use your device’s Copy command.'}}async function shareCare(){if(navigator.share)try{await navigator.share({title:'Tattoo aftercare',text:care()});return}catch(e){if(e.name==='AbortError')return}copyCare()}let quotes=['If it looks like a blob at thumbnail size, it is probably a very detailed blob.','Flip the sketch. Your brain has been lying to you about symmetry.','A good mockup beats guessing.','Save the original before you start messing with it.','Negative space is doing a job. Let it work.','Mystery rainbow is not a bargain.','Fake skin. Real skill.','No hero shit. Get help.'];$('quote').textContent=quotes[new Date().getDate()%quotes.length];let photos=[];const photoReady=new Promise((resolve,reject)=>{try{const r=indexedDB.open('inkcheck_cody_photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)}catch(e){reject(e)}});photoReady.catch(()=>{$('photoStatus').textContent='Local photo storage unavailable.'});
-async function photoOp(mode,fn){const db=await photoReady;return new Promise((resolve,reject)=>{const tx=db.transaction('photos',mode),req=fn(tx.objectStore('photos'));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Transaction aborted'))})}
-function readPic(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(Error('Choose a supported image.'));let url=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Unable to read image. Try PNG or JPEG.'))};im.src=url})}
-function loadPic(src){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Cannot load photo'));im.src=src})}
-function dataPic(im){let c=document.createElement('canvas'),r=Math.min(1,1400/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));let ctx=c.getContext('2d');ctx.fillStyle='#151416';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}
-function photoId(){return globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)}
-async function storePhoto(src,title,stage,notes){await photoOp('readwrite',st=>st.put({id:photoId(),src,title,stage,notes,date:new Date().toISOString()}));await renderPhotos()}
-function downloadImage(src,name){let a=document.createElement('a');a.href=src;a.download=name;a.click()}
-async function renderPhotos(){let g=$('photoGallery');g.replaceChildren();try{photos=(await photoOp('readonly',st=>st.getAll())).sort((a,b)=>b.date.localeCompare(a.date));let list=photos.filter(p=>$('photoFilter').value==='All stages'||p.stage===$('photoFilter').value);if(!list.length){g.textContent='Nothing here yet.';return}for(let p of list){let card=document.createElement('article'),im=document.createElement('img'),body=document.createElement('div'),title=document.createElement('b'),meta=document.createElement('p'),note=document.createElement('p'),actions=document.createElement('div');card.className='photoCard';im.src=p.src;im.alt=p.title;im.loading='lazy';title.textContent=p.title;meta.className='muted';meta.textContent=p.stage+' · '+new Date(p.date).toLocaleDateString();note.textContent=p.notes;actions.className='actions';for(let [label,fn] of [['Overlay',async()=>{try{setBase(await loadPic(p.src));go('studio')}catch(e){$('photoStatus').textContent=e.message}}],['Download',()=>downloadImage(p.src,'sinister-strokes-'+p.id+'.jpg')],['Delete',async()=>{if(confirm('Delete this local photo?'))try{await photoOp('readwrite',st=>st.delete(p.id));await renderPhotos()}catch(e){$('photoStatus').textContent=e.message}}]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;actions.append(b)}body.append(title,meta,note,actions);card.append(im,body);g.append(card)}}catch(e){g.textContent='Local gallery unavailable.'}}
-$('photoFilter').onchange=renderPhotos;$('photoForm').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true;try{let im=await readPic($('photoFile').files[0]);await storePhoto(dataPic(im),$('photoTitle').value.trim(),$('photoStage').value,$('photoNotes').value.trim());e.target.reset();$('photoStatus').textContent='That’s a keeper. Saved locally.'}catch(e){$('photoStatus').textContent='Not saved: '+e.message}finally{b.disabled=false}};renderPhotos();
-const cv=$('overlayCanvas'),cx=cv.getContext('2d'),video=$('cameraVideo');let base=null,layer=null,strokes=[],drag=null,mode='move',stream=null,raf=0,requestToken=0,facing='environment',flip=false,starting=false;
-const v=id=>Number($(id).value);const status=t=>$('studioStatus').textContent=t;
-function fitCanvas(w,h){let r=Math.min(1,1400/Math.max(w,h));cv.width=Math.max(1,Math.round(w*r));cv.height=Math.max(1,Math.round(h*r))}
-function sourceFrame(ctx,w,h){if(stream&&video.readyState>=2){ctx.save();if($('mirrorCam').checked){ctx.translate(w,0);ctx.scale(-1,1)}ctx.drawImage(video,0,0,w,h);ctx.restore();return true}if(base){ctx.drawImage(base,0,0,w,h);return true}return false}
-function paint(grid=true){if(stream&&video.videoWidth&&video.videoHeight){let r=Math.min(1,1400/Math.max(video.videoWidth,video.videoHeight)),w=Math.round(video.videoWidth*r),h=Math.round(video.videoHeight*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;strokes=[]}}cx.fillStyle='#151416';cx.fillRect(0,0,cv.width,cv.height);if(!sourceFrame(cx,cv.width,cv.height)){cx.fillStyle='#d8b57d';cx.font='24px system-ui';cx.textAlign='center';cx.fillText('Start camera or import a photo',cv.width/2,cv.height/2)}if(layer){let r=Math.min(cv.width/layer.width,cv.height/layer.height)*v('layerScale')/100,w=layer.width*r,h=layer.height*r;cx.save();cx.translate(cv.width*v('layerX')/100,cv.height*v('layerY')/100);cx.rotate(v('layerRotation')*Math.PI/180);if(flip)cx.scale(-1,1);cx.globalAlpha=v('layerOpacity')/100;cx.globalCompositeOperation=$('blendMode').value;cx.drawImage(layer,-w/2,-h/2,w,h);cx.restore()}for(let st of strokes){if(!st.pts.length)continue;cx.strokeStyle=st.color;cx.fillStyle=st.color;cx.lineWidth=st.size;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();if(st.pts.length===1){cx.arc(st.pts[0][0],st.pts[0][1],st.size/2,0,Math.PI*2);cx.fill()}else{cx.moveTo(...st.pts[0]);for(let p of st.pts.slice(1))cx.lineTo(...p);cx.stroke()}}if(grid&&$('showGrid').checked){cx.save();cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1;cx.setLineDash([7,7]);for(let i of [1/3,2/3]){cx.beginPath();cx.moveTo(cv.width*i,0);cx.lineTo(cv.width*i,cv.height);cx.stroke();cx.beginPath();cx.moveTo(0,cv.height*i);cx.lineTo(cv.width,cv.height*i);cx.stroke()}cx.restore()}}
-function renderLoop(){if(!stream)return;paint();raf=requestAnimationFrame(renderLoop)}
-function buttons(){let on=!!stream;$('startCam').disabled=on||starting;$('freezeCam').disabled=!on;$('stopCam').disabled=!on&&!starting;$('switchCam').disabled=!on;$('cameraBadge').textContent=on?'● LIVE CAMERA':base?'FROZEN / PHOTO':'PHOTO MODE'}
-function stopCamera(quiet=true){requestToken++;starting=false;cancelAnimationFrame(raf);if(stream){for(let t of stream.getTracks())t.stop();stream=null}video.pause();video.srcObject=null;buttons();paint();if(!quiet)status('Camera stopped. Import a photo or restart the camera.')}
-async function startCamera(){if(stream||starting)return;if(!navigator.mediaDevices?.getUserMedia){status('Camera unavailable here. Open this app on HTTPS (GitHub Pages) in Chrome or Safari, or use the photo option.');return}let token=++requestToken;starting=true;buttons();status('Requesting camera permission…');let incoming;try{incoming=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:1280}}});if(token!==requestToken){incoming.getTracks().forEach(t=>t.stop());return}stream=incoming;video.srcObject=stream;await video.play();if(token!==requestToken)return;starting=false;base=null;strokes=[];for(let t of stream.getVideoTracks())t.onended=()=>{if(stream===incoming){stopCamera();status('Camera disconnected. Start it again.')}};buttons();status('Live preview. Drag the design to position it; freeze to inspect or save.');renderLoop()}catch(e){if(token!==requestToken)return;stopCamera();status(e.name==='NotAllowedError'?'Camera permission denied. Allow camera access in your browser settings, or import a photo.':'Camera could not start: '+e.message)}}
-function freezeFrame(){if(!stream||video.readyState<2)return;let c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;sourceFrame(c.getContext('2d'),c.width,c.height);base=c;stopCamera();status('Frame frozen. Design remains editable. Start camera to return to live mode.');paint()}
-function setBase(im){stopCamera();base=im;fitCanvas(im.width,im.height);strokes=[];buttons();paint();status('Photo loaded. Add or reposition a design.')}
-$('startCam').onclick=startCamera;$('stopCam').onclick=()=>stopCamera(false);$('freezeCam').onclick=freezeFrame;$('switchCam').onclick=async()=>{facing=facing==='environment'?'user':'environment';stopCamera();await startCamera()};$('mirrorCam').onchange=paint;$('showGrid').onchange=()=>paint();
-$('baseFile').onchange=async()=>{try{setBase(await readPic($('baseFile').files[0]))}catch(e){status(e.message)}};$('layerFile').onchange=async()=>{try{layer=await readPic($('layerFile').files[0]);flip=false;centerLayer();status('Design loaded. Drag it with your finger or use the sliders. For white paper sketches, try Blend white paper.')}catch(e){status(e.message)}};
-function updateLabels(){$('opacityLabel').textContent=v('layerOpacity')+'%';$('scaleLabel').textContent=v('layerScale')+'%';$('rotationLabel').textContent=v('layerRotation')+'°'}function centerLayer(){$('layerX').value=50;$('layerY').value=50;$('layerScale').value=65;$('layerRotation').value=0;updateLabels();paint()}
-$('fitLayer').onclick=centerLayer;$('removeLayer').onclick=()=>{layer=null;$('layerFile').value='';paint()};$('flipLayer').onclick=()=>{flip=!flip;paint()};for(let id of ['layerOpacity','layerScale','layerRotation','layerX','layerY','blendMode'])$(id).oninput=()=>{updateLabels();paint()};
-function setMode(m){mode=m;for(let [id,x] of [['drawMode','draw'],['moveMode','move']]){$(id).classList.toggle('primary',m===x);$(id).setAttribute('aria-pressed',String(m===x))}}$('moveMode').onclick=()=>setMode('move');$('drawMode').onclick=()=>setMode('draw');
-function point(e){let b=cv.getBoundingClientRect(),r=Math.min(b.width/cv.width,b.height/cv.height),left=b.left+(b.width-cv.width*r)/2,top=b.top+(b.height-cv.height*r)/2;return [(e.clientX-left)/r,(e.clientY-top)/r]}
-cv.onpointerdown=e=>{if((!stream&&!base)||drag||e.button>0||(mode==='move'&&!layer))return;cv.setPointerCapture(e.pointerId);let p=point(e);drag={id:e.pointerId,mode,p,x:v('layerX'),y:v('layerY')};if(mode==='draw')strokes.push({color:$('penColor').value,size:v('penSize'),pts:[p]});paint()};cv.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let p=point(e);if(drag.mode==='draw')strokes.at(-1).pts.push(p);else{$('layerX').value=Math.max(0,Math.min(100,drag.x+(p[0]-drag.p[0])*100/cv.width));$('layerY').value=Math.max(0,Math.min(100,drag.y+(p[1]-drag.p[1])*100/cv.height))}paint()};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(drag&&drag.id===e.pointerId)drag=null};$('undoStroke').onclick=()=>{if(!drag){strokes.pop();paint()}};$('clearStrokes').onclick=()=>{if(!drag&&confirm('Clear the drawn marks?')){strokes=[];paint()}};
-function snapshot(type){paint(false);let src=cv.toDataURL(type,.9);paint();return src}function hasFrame(){return !!base||!!(stream&&video.readyState>=2)}
-$('exportOverlay').onclick=()=>{if(!hasFrame())return status('Start the camera or import a photo first.');if(!confirm('Export this mockup? Make sure you have permission and no identifying details are visible.'))return;downloadImage(snapshot('image/png'),'sinister-strokes-mockup.png');status('Mockup exported (without grid).')};$('saveOverlay').onclick=async()=>{if(!hasFrame())return status('Start the camera or import a photo first.');if(!confirm('Save to this browser? Confirm permission and that identifying details are removed.'))return;try{await storePhoto(snapshot('image/jpeg'),'Overlay study','Design mockup','Digital composition study');status('That’s a keeper. Mockup saved to your local portfolio.')}catch(e){status('Not saved: '+e.message)}};
-$('resetOverlay').onclick=()=>{if(!confirm('Destroy this masterpiece? This will clear the current mockup.'))return;stopCamera();base=layer=drag=null;strokes=[];flip=false;cv.width=900;cv.height=650;$('baseFile').value=$('layerFile').value='';centerLayer();buttons();status('Ready for a new design.')};document.addEventListener('visibilitychange',()=>{if(document.hidden&&(stream||starting))stopCamera()});window.addEventListener('pagehide',()=>stopCamera());updateLabels();buttons();paint();
+      <section
+        class="page interior theme-portfolio"
+        id="portfolio"
+        aria-labelledby="portfolioTitle"
+        hidden
+      >
+        <header class="interior-heading">
+          <div><p class="eyebrow">Private gallery</p><h2 id="portfolioTitle" tabindex="-1">Portfolio</h2></div>
+        </header>
+        <p class="room-intro">Keep a visual record of your art without identifying clients.</p>
+        <details class="panel add-photo" id="addPhoto">
+          <summary>Add artwork</summary>
+          <form id="photoForm">
+            <label for="photoFile">Photo (permission required)</label
+            ><input type="file" id="photoFile" accept="image/*" required /><label for="photoTitle"
+              >Artwork title</label
+            ><input id="photoTitle" required maxlength="80" /><label for="photoStage">Stage</label
+            ><select id="photoStage">
+              <option>Artwork</option>
+              <option>Synthetic practice</option>
+              <option>Fresh work photo</option>
+              <option>Healed work photo</option>
+              <option>Design mockup</option></select
+            ><label for="photoNotes">Art notes, no names or identifying details</label
+            ><textarea id="photoNotes" rows="2" maxlength="500"></textarea
+            ><label class="checkline"
+              ><input type="checkbox" required /> I have permission and removed identifying
+              details.</label
+            ><button class="primary">Save photo</button>
+            <p id="photoStatus" role="status" class="muted"></p>
+          </form>
+        </details>
+        <div class="gallery-filter">
+          <label for="photoFilter">Gallery stage</label
+          ><select id="photoFilter">
+            <option>All stages</option>
+            <option>Artwork</option>
+            <option>Synthetic practice</option>
+            <option>Fresh work photo</option>
+            <option>Healed work photo</option>
+            <option>Design mockup</option>
+          </select>
+        </div>
+        <div id="photoGallery" class="gallery"></div>
+        <p class="muted">
+          Photos are saved locally, not encrypted or synced. Download backups separately. Clearing
+          browser data deletes this gallery.
+        </p>
+      </section>
+      <section
+        class="page interior theme-overlay"
+        id="studio"
+        data-mode="overlay"
+        aria-labelledby="studioTitle"
+        hidden
+      >
+        <header class="studio-heading">
+          <div class="studio-lockup"><p class="eyebrow">Creative studio</p><h2 id="studioTitle" tabindex="-1">Overlay Studio</h2></div>
+          <div class="studio-modes" role="group" aria-label="Workspace">
+            <button
+              id="liveWorkspace"
+              type="button"
+              onclick="go('studio', 'live', false)"
+              aria-pressed="false"
+            >
+              Live Ink
+            </button>
+            <button
+              id="photoWorkspace"
+              type="button"
+              onclick="go('studio', 'overlay', false)"
+              aria-pressed="true"
+            >
+              Overlay
+            </button>
+          </div>
+        </header>
+        <div class="studio-stage">
+          <video id="cameraVideo" autoplay playsinline muted hidden></video>
+          <div class="canvasWrap">
+            <canvas
+              id="overlayCanvas"
+              width="900"
+              height="650"
+              aria-label="Live camera and artwork preview"
+            ></canvas>
+            <span id="cameraBadge" class="camBadge">PHOTO MODE</span>
+            <div class="canvas-idle" id="stageIdle" aria-hidden="true">
+              <img class="live-only" src="./art/live.webp" alt="" />
+              <img class="overlay-only" src="./art/overlay.webp" alt="" />
+              <span class="live-only">Start the camera to preview ink</span>
+              <span class="overlay-only">Import a photo to begin</span>
+            </div>
+          </div>
+          <div class="stage-controls">
+            <div class="actions camera-actions live-only">
+              <button class="primary" id="startCam">Start live camera</button>
+              <button class="primary" id="freezeCam" disabled>Freeze frame</button>
+              <button id="stopCam" disabled>Stop camera</button>
+              <button id="switchCam" disabled>Switch camera</button>
+            </div>
+            <div class="camera-options live-only">
+              <label class="checkline"><input type="checkbox" id="mirrorCam" /> Mirror</label>
+            </div>
+            <div class="stage-imports">
+              <label class="file-slot" for="baseFile">
+                <span>Import base photo</span>
+                <small id="baseFileName">Choose image</small>
+                <input
+                  type="file"
+                  id="baseFile"
+                  accept="image/*"
+                  aria-label="Import base photo"
+                  aria-describedby="baseFileName"
+                />
+              </label>
+              <label class="file-slot" for="layerFile">
+                <span>Import tattoo design</span>
+                <small id="layerFileName">Choose image</small>
+                <input
+                  type="file"
+                  id="layerFile"
+                  accept="image/*"
+                  aria-label="Import tattoo design"
+                  aria-describedby="layerFileName"
+                />
+              </label>
+            </div>
+            <div class="actions stage-export">
+              <button id="exportOverlay" class="primary">Download mockup</button>
+              <button id="saveOverlay">Save to Portfolio</button>
+            </div>
+            <p id="studioStatus" role="status" class="muted">
+              Import a photo or switch to Live Ink to use the camera.
+            </p>
+          </div>
+        </div>
+        <details class="panel studio-panel" open>
+          <summary>Position &amp; blend</summary>
+          <div class="actions">
+            <button id="fitLayer">Recenter</button><button id="flipLayer">Flip design</button
+            ><button id="removeLayer">Remove design</button>
+            <label class="checkline"><input type="checkbox" id="showGrid" /> Grid</label>
+          </div>
+          <div class="formgrid">
+            <div>
+              <label for="layerOpacity"
+                >Opacity <output id="opacityLabel" for="layerOpacity"></output></label
+              ><input id="layerOpacity" type="range" min="0" max="100" value="75" />
+            </div>
+            <div>
+              <label for="layerScale">Size <output id="scaleLabel" for="layerScale"></output></label
+              ><input id="layerScale" type="range" min="5" max="250" value="65" />
+            </div>
+            <div>
+              <label for="layerX">Horizontal</label
+              ><input id="layerX" type="range" min="0" max="100" value="50" />
+            </div>
+            <div>
+              <label for="layerY">Vertical</label
+              ><input id="layerY" type="range" min="0" max="100" value="50" />
+            </div>
+            <div>
+              <label for="layerRotation"
+                >Rotation <output id="rotationLabel" for="layerRotation"></output></label
+              ><input id="layerRotation" type="range" min="-180" max="180" value="0" />
+            </div>
+            <div>
+              <label for="blendMode">Background mode</label
+              ><select id="blendMode">
+                <option value="source-over">Normal (PNG)</option>
+                <option value="multiply">Blend white paper / JPG</option>
+              </select>
+            </div>
+          </div>
+        </details>
+        <details class="panel studio-panel">
+          <summary>Sketch tools</summary>
+          <div class="actions">
+            <button id="moveMode" class="primary" aria-pressed="true">Move design</button
+            ><button id="drawMode" aria-pressed="false">Sketch</button>
+            <button id="undoStroke">Undo sketch</button
+            ><button id="clearStrokes">Clear sketch</button>
+          </div>
+          <div class="formgrid">
+            <div>
+              <label for="penColor">Sketch color</label
+              ><input id="penColor" type="color" value="#bd3e49" />
+            </div>
+            <div>
+              <label for="penSize">Sketch size</label
+              ><input id="penSize" type="range" min="1" max="40" value="6" />
+            </div>
+          </div>
+        </details>
+        <div class="studio-footer">
+          <button id="resetOverlay">Start over</button>
+          <details>
+            <summary>Preview and photo permissions</summary>
+            <p>
+              Move and size the design with your finger and sliders. It stays in screen coordinates,
+              not attached to the body. Hold the phone steady and freeze a frame when the
+              composition looks right. Only photograph people with permission; crop identifying
+              details before saving. Actual cover-ups or rework need a qualified practitioner.
+            </p>
+            <p>Digital mockups do not predict healed results.</p>
+          </details>
+        </div>
+      </section>
 
-go('home');
-</script><script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));}</script><script>
-let deferredInstall=null;const installButton=document.getElementById('installApp'),installStatus=document.getElementById('installStatus'),installSteps=document.getElementById('installSteps');
-function installedMode(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
-function refreshInstall(){document.body.classList.toggle('installed',installedMode());}
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installButton.textContent='Install Sinister Strokes';installStatus.textContent='Ready to install.'});
-window.addEventListener('appinstalled',()=>{deferredInstall=null;document.body.classList.add('installed')});
-installButton.addEventListener('click',async()=>{if(deferredInstall){try{const p=deferredInstall;deferredInstall=null;await p.prompt();const result=await p.userChoice;installStatus.textContent=result.outcome==='accepted'?'Installation accepted.':'Installation dismissed.'}catch(e){installSteps.open=true;installStatus.textContent='Use your browser menu to install.'}}else{installSteps.open=true;installStatus.textContent='Use the browser instructions above.'}});
-refreshInstall();
-</script><script>
-(function(){
- const splash=document.getElementById('launchSplash'),skip=document.getElementById('skipIntro'),replay=document.getElementById('replayIntro'),main=document.querySelector('main'),nav=document.querySelector('.nav'),settings=document.getElementById('deckSettings'),toggle=document.getElementById('toggleInstall');
- let introTimer=0,exitTimer=0,active=false,returnFocus=null;
- const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
- function endIntro(){if(!active)return;active=false;clearTimeout(introTimer);splash.classList.add('leaving');exitTimer=setTimeout(()=>{splash.hidden=true;splash.classList.remove('leaving');main.inert=false;nav.inert=false;(returnFocus||replay).focus({preventScroll:true})},reduced()?0:460)}
- function startIntro(){clearTimeout(exitTimer);clearTimeout(introTimer);returnFocus=document.activeElement===replay?replay:null;active=true;main.inert=true;nav.inert=true;splash.hidden=true;splash.classList.remove('leaving');void splash.offsetWidth;splash.hidden=false;skip.focus({preventScroll:true});introTimer=setTimeout(endIntro,reduced()?1000:6200)}
- skip.addEventListener('click',endIntro);replay.addEventListener('click',startIntro);document.addEventListener('keydown',e=>{if(!active)return;if(e.key==='Escape'){e.preventDefault();endIntro()}else if(e.key==='Tab'){e.preventDefault();skip.focus()}});
- toggle.addEventListener('click',()=>{settings.hidden=!settings.hidden;toggle.setAttribute('aria-expanded',String(!settings.hidden));if(!settings.hidden)settings.scrollIntoView({block:'nearest',behavior:reduced()?'instant':'smooth'})});
- startIntro();
-})();
-</script><script>
-(function(){
- const quotes=["Details are great. Legibility is greater.","The undo button is a luxury skin doesn’t have.","A good mockup beats an expensive guess.","Congratulations. You opened the useful part of the app.","Make the art loud. Keep the workflow quiet."];
- const context={studio:"The undo button is a luxury skin doesn’t have.",portfolio:"An empty gallery is just a masterpiece waiting for company.",vault:"Mystery rainbow is not a bargain.",practice:"Make your mistakes on fake skin, not people.",quiz:"The expensive lessons are overrated."};
- let visits=0,last="";
- function updateRoom(){const p=document.querySelector('main .page:not([hidden])');if(!p||p.id===last)return;last=p.id;if(p.id==='home'){const q=document.getElementById('quote');if(q)q.textContent=quotes[(new Date().getDate()+visits++)%quotes.length];return;}if(context[p.id]){let aside=p.querySelector('.workshop-aside');if(!aside){aside=document.createElement('div');aside.className='workshop-aside';aside.textContent='Scabby: '+context[p.id];p.querySelector('.workshop-room')?.after(aside)}}}
- const observer=new MutationObserver(updateRoom);document.querySelectorAll('main .page').forEach(p=>observer.observe(p,{attributes:true,attributeFilter:['hidden']}));updateRoom();
- ['photoStatus','studioStatus'].forEach(id=>{const el=document.getElementById(id);if(!el)return;new MutationObserver(()=>{if(/That’s a keeper/.test(el.textContent)){el.classList.remove('workshop-feedback');void el.offsetWidth;el.classList.add('workshop-feedback')}}).observe(el,{childList:true,characterData:true,subtree:true})});
-})();
-</script></body></html>
+      <section
+        class="page interior theme-aftercare"
+        id="aftercare"
+        aria-labelledby="aftercareTitle"
+        hidden
+      >
+        <header class="interior-heading">
+          <div>
+            <p class="eyebrow">Care reference</p>
+            <h2 id="aftercareTitle" tabindex="-1">Aftercare</h2>
+          </div>
+        </header>
+        <div class="panel">
+          <h3>For an existing tattoo</h3>
+          <div id="careText">
+            <p>
+              Wash your hands before touching the tattoo. Follow the dressing instructions from your
+              qualified practitioner; different dressings have different wear times. Gently wash
+              with mild soap and water, pat dry with a clean towel, and use a thin layer of
+              fragrance-free moisturizer if advised.
+            </p>
+            <p>
+              Do not scratch, pick, soak, swim or expose the healing area to direct sun. Avoid harsh
+              products and friction. Once fully healed, protect it with sunscreen.
+            </p>
+            <p>
+              Seek medical care promptly for worsening or spreading redness, warmth, swelling, pain,
+              pus, red streaks, fever or chills. Call 911 for difficulty breathing, throat or tongue
+              swelling, collapse or uncontrolled bleeding.
+            </p>
+          </div>
+          <div class="actions">
+            <button class="primary" onclick="copyCare()">Copy instructions</button
+            ><button onclick="shareCare()">Share</button>
+          </div>
+          <div id="copyStatus" role="status" class="muted"></div>
+        </div>
+        <p class="muted">
+          General information only. A clinician should assess suspected infections or allergic
+          reactions.
+        </p>
+      </section>
+
+      <section class="page interior theme-help" id="help" aria-labelledby="helpTitle" hidden>
+        <header class="interior-heading">
+          <div>
+            <p class="eyebrow">Emergency reference</p>
+            <h2 id="helpTitle" tabindex="-1">Oh Shit</h2>
+          </div>
+        </header>
+        <div class="panel alert">
+          <h3>Call 911 now</h3>
+          <p>
+            Difficulty breathing, throat or tongue swelling, collapse, or bleeding that cannot be
+            controlled with direct pressure.
+          </p>
+          <a class="emergency-call" href="tel:911">Call emergency services</a>
+        </div>
+        <div class="panel alert">
+          <h3>Get medical care promptly</h3>
+          <p>
+            Worsening or spreading redness, heat, swelling, pain, pus, red streaks, fever or chills.
+            Do not try to cover up a possible infection with more ink or treat it yourself.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Needlestick or blood exposure</h3>
+          <p>
+            Wash exposed cuts or skin with soap and water. Flush eyes or other mucous membranes with
+            clean water. Seek urgent medical evaluation immediately for HIV, hepatitis B and
+            hepatitis C exposure. HIV PEP, when indicated, must begin within 72 hours; earlier is
+            better. Do not wait for symptoms.
+          </p>
+          <a href="https://www.cdc.gov/hiv/prevention/pep.html" target="_blank" rel="noopener"
+            >CDC PEP guidance</a
+          >
+        </div>
+        <div class="panel">
+          <h3>Suspected contaminated ink</h3>
+          <p>
+            Stop using it. Retain the label and lot details, isolate the product and contact the
+            supplier and FDA. Seek medical evaluation for anyone with symptoms.
+          </p>
+          <a
+            href="https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program"
+            target="_blank"
+            rel="noopener"
+            >Report a product problem to FDA</a
+          >
+        </div>
+        <p class="muted">No hero shit. Medical professionals are there for a reason.</p>
+      </section>
+    </main>
+    <div
+      id="launchSplash"
+      class="launch-splash"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sinister Strokes introduction"
+      hidden
+    >
+      <button id="skipIntro" type="button" class="launch-skip">Skip intro</button>
+      <div class="launch-frame">
+        <img
+          id="masterArtwork"
+          src="./sinister-master.webp"
+          width="1000"
+          height="1000"
+          alt="Sinister Strokes by Cody Kelly. From chaos comes art. A gold tattoo machine, lunar phases and a crimson rose surrounded by luminous geometry and ink."
+        />
+      </div>
+      <canvas id="launchEffects" class="launch-effects" aria-hidden="true"></canvas>
+      <span class="launch-progress" aria-hidden="true"></span>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="foil" x2=".65" y2="1"><stop stop-color="#fff0ba"/><stop offset=".38" stop-color="#e3b56d"/><stop offset=".74" stop-color="#a66540"/><stop offset="1" stop-color="#563922"/></linearGradient></defs>
+  <g fill="#25201d" stroke="url(#foil)" stroke-width="1.7"><path id="wing" d="M39 30C31 18 17 7 2 7c4 9 1 18 11 23l-3 2c4 4 10 6 16 4-5 2-10 6-11 12 8 3 15 4 24-11Z"/><use href="#wing" transform="translate(82) scale(-1 1)"/></g>
+  <g id="etch" stroke="#c19761" stroke-width="1"><path d="M5 10c8 8 16 14 30 19M7 14c6 12 15 17 27 16M18 44l14-9M14 22l11 1M23 18l1 4M21 48l9-11"/><path fill="#d1a567" d="M13 16q6 1 9 6-6-1-9-6Z"/></g><use href="#etch" transform="translate(82) scale(-1 1)"/>
+  <path d="M36 28q-3-13-12-14m22 14q3-13 12-14" stroke="#d6b176" stroke-width="1.5"/><path d="M35 28q6-8 12 0l1 8-7 19-7-19Z" fill="#151317" stroke="#d5a662"/><path d="M33 31q8-9 16 0-8 10-16 0Z" fill="#f2d8a2"/><circle cx="41" cy="31" r="3" fill="#0a1011"/><circle cx="42" cy="30" r=".9" fill="#d3fcf2"/><path d="m37 41 4 3 4-3m-7 6 3 2 3-2" stroke="#b18558"/>
+</svg>
